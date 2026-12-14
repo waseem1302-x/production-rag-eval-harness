@@ -1,0 +1,443 @@
+{
+  "sample": [
+    {
+      "slug": "mext-research-2027",
+      "url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/01-2027_Research_Guidelines_E.pdf",
+      "bytes": 416454,
+      "sha256": "41121b625bd81fafb422d3fad5dac97105fb7a4bdb9b3029a277428a63f94fde",
+      "sha256_matches_recorded": true
+    },
+    {
+      "slug": "chevening-terms-2026",
+      "url": "https://www.chevening.org/wp-content/uploads/2026/08/Terms-Conditions-Scholarships_-August-2026-1.pdf",
+      "bytes": 252108,
+      "sha256": "86e3f1767e526c931998bcb5b7157b031d0355ff74e960e1fa9a015763d700b3",
+      "sha256_matches_recorded": true
+    },
+    {
+      "slug": "chevening-europe-2026",
+      "url": "https://www.chevening.org/wp-content/uploads/2026/06/Chevening-in-Europe-guidance-for-participating-universities-edited.pdf",
+      "bytes": 220239,
+      "sha256": "211a569df60468501ce08861590c045429ea9786f8ebf09c21a34e5b8cb854f2",
+      "sha256_matches_recorded": true
+    },
+    {
+      "slug": "erasmus-corrigendum-2025",
+      "url": "https://erasmus-plus.ec.europa.eu/sites/default/files/2025-01/Corrigendum-1-2025-Programme-Guide-en.pdf",
+      "bytes": 526245,
+      "sha256": "e902ca8bd8a53fb2983751a6cb74d4adbfa71bf333dbe554bb558b8e38090b79",
+      "sha256_matches_recorded": true
+    }
+  ],
+  "parsers": {
+    "pypdf": {
+      "version": "7.3.1",
+      "documents": {
+        "mext-research-2027": {
+          "pages": 11,
+          "empty_pages": 0,
+          "chars": 53086,
+          "words": 8066,
+          "heading_like_lines": 18,
+          "bullet_lines": {
+            "inline": 0,
+            "orphan": 0
+          },
+          "replacement_chars": 0,
+          "probes": {
+            "found": 3,
+            "total": 3,
+            "ordered": true
+          },
+          "latency": {
+            "runs": 5,
+            "median_ms": 707.0,
+            "p95_ms": 869.9,
+            "min_ms": 693.9
+          },
+          "tables": {
+            "supported": false
+          }
+        },
+        "chevening-terms-2026": {
+          "pages": 8,
+          "empty_pages": 0,
+          "chars": 24975,
+          "words": 4062,
+          "heading_like_lines": 18,
+          "bullet_lines": {
+            "inline": 13,
+            "orphan": 0
+          },
+          "replacement_chars": 0,
+          "probes": {
+            "found": 3,
+            "total": 3,
+            "ordered": true
+          },
+          "latency": {
+            "runs": 5,
+            "median_ms": 426.6,
+            "p95_ms": 627.3,
+            "min_ms": 410.3
+          },
+          "tables": {
+            "supported": false
+          }
+        },
+        "chevening-europe-2026": {
+          "pages": 8,
+          "empty_pages": 0,
+          "chars": 10818,
+          "words": 1545,
+          "heading_like_lines": 0,
+          "bullet_lines": {
+            "inline": 21,
+            "orphan": 0
+          },
+          "replacement_chars": 0,
+          "probes": {
+            "found": 4,
+            "total": 4,
+            "ordered": true
+          },
+          "latency": {
+            "runs": 5,
+            "median_ms": 260.8,
+            "p95_ms": 317.6,
+            "min_ms": 252.4
+          },
+          "tables": {
+            "supported": false
+          }
+        },
+        "erasmus-corrigendum-2025": {
+          "pages": 7,
+          "empty_pages": 0,
+          "chars": 7506,
+          "words": 1096,
+          "heading_like_lines": 6,
+          "bullet_lines": {
+            "inline": 14,
+            "orphan": 0
+          },
+          "replacement_chars": 0,
+          "probes": {
+            "found": 3,
+            "total": 3,
+            "ordered": true
+          },
+          "latency": {
+            "runs": 5,
+            "median_ms": 131.4,
+            "p95_ms": 143.6,
+            "min_ms": 129.3
+          },
+          "tables": {
+            "supported": false
+          }
+        }
+      },
+      "failure_modes": {
+        "corrupt": {
+          "outcome": "raises",
+          "error": "PdfStreamError"
+        },
+        "empty": {
+          "outcome": "raises",
+          "error": "EmptyFileError"
+        },
+        "truncated": {
+          "outcome": "raises",
+          "error": "PdfStreamError"
+        },
+        "blank": {
+          "outcome": "ok",
+          "pages": 1,
+          "chars": 0
+        }
+      }
+    },
+    "pdfplumber": {
+      "version": "0.11.11",
+      "documents": {
+        "mext-research-2027": {
+          "pages": 11,
+          "empty_pages": 0,
+          "chars": 52102,
+          "words": 8052,
+          "heading_like_lines": 18,
+          "bullet_lines": {
+            "inline": 0,
+            "orphan": 0
+          },
+          "replacement_chars": 0,
+          "probes": {
+            "found": 3,
+            "total": 3,
+            "ordered": true
+          },
+          "latency": {
+            "runs": 5,
+            "median_ms": 2603.8,
+            "p95_ms": 2652.3,
+            "min_ms": 2493.5
+          },
+          "tables": {
+            "tables": 21,
+            "rows": 56,
+            "supported": true,
+            "ms": 2527.2
+          }
+        },
+        "chevening-terms-2026": {
+          "pages": 8,
+          "empty_pages": 0,
+          "chars": 24395,
+          "words": 4062,
+          "heading_like_lines": 18,
+          "bullet_lines": {
+            "inline": 13,
+            "orphan": 0
+          },
+          "replacement_chars": 0,
+          "probes": {
+            "found": 3,
+            "total": 3,
+            "ordered": true
+          },
+          "latency": {
+            "runs": 5,
+            "median_ms": 1357.3,
+            "p95_ms": 1675.3,
+            "min_ms": 1261.7
+          },
+          "tables": {
+            "tables": 0,
+            "rows": 0,
+            "supported": true,
+            "ms": 1253.6
+          }
+        },
+        "chevening-europe-2026": {
+          "pages": 8,
+          "empty_pages": 0,
+          "chars": 10502,
+          "words": 1545,
+          "heading_like_lines": 0,
+          "bullet_lines": {
+            "inline": 21,
+            "orphan": 0
+          },
+          "replacement_chars": 0,
+          "probes": {
+            "found": 4,
+            "total": 4,
+            "ordered": true
+          },
+          "latency": {
+            "runs": 5,
+            "median_ms": 936.2,
+            "p95_ms": 1000.2,
+            "min_ms": 891.4
+          },
+          "tables": {
+            "tables": 3,
+            "rows": 31,
+            "supported": true,
+            "ms": 929.0
+          }
+        },
+        "erasmus-corrigendum-2025": {
+          "pages": 7,
+          "empty_pages": 0,
+          "chars": 7200,
+          "words": 1124,
+          "heading_like_lines": 6,
+          "bullet_lines": {
+            "inline": 13,
+            "orphan": 0
+          },
+          "replacement_chars": 0,
+          "probes": {
+            "found": 3,
+            "total": 3,
+            "ordered": true
+          },
+          "latency": {
+            "runs": 5,
+            "median_ms": 549.3,
+            "p95_ms": 573.3,
+            "min_ms": 483.1
+          },
+          "tables": {
+            "tables": 1,
+            "rows": 3,
+            "supported": true,
+            "ms": 544.0
+          }
+        }
+      },
+      "failure_modes": {
+        "corrupt": {
+          "outcome": "raises",
+          "error": "PdfminerException"
+        },
+        "empty": {
+          "outcome": "raises",
+          "error": "PdfminerException"
+        },
+        "truncated": {
+          "outcome": "raises",
+          "error": "PdfminerException"
+        },
+        "blank": {
+          "outcome": "ok",
+          "pages": 1,
+          "chars": 0
+        }
+      }
+    },
+    "pymupdf": {
+      "version": "2.2",
+      "documents": {
+        "mext-research-2027": {
+          "pages": 11,
+          "empty_pages": 0,
+          "chars": 53306,
+          "words": 8066,
+          "heading_like_lines": 18,
+          "bullet_lines": {
+            "inline": 0,
+            "orphan": 0
+          },
+          "replacement_chars": 0,
+          "probes": {
+            "found": 3,
+            "total": 3,
+            "ordered": true
+          },
+          "latency": {
+            "runs": 5,
+            "median_ms": 56.3,
+            "p95_ms": 57.7,
+            "min_ms": 55.0
+          },
+          "tables": {
+            "tables": 1,
+            "rows": null,
+            "supported": true,
+            "ms": 11567.0
+          }
+        },
+        "chevening-terms-2026": {
+          "pages": 8,
+          "empty_pages": 0,
+          "chars": 24999,
+          "words": 4062,
+          "heading_like_lines": 18,
+          "bullet_lines": {
+            "inline": 0,
+            "orphan": 13
+          },
+          "replacement_chars": 0,
+          "probes": {
+            "found": 3,
+            "total": 3,
+            "ordered": true
+          },
+          "latency": {
+            "runs": 5,
+            "median_ms": 35.9,
+            "p95_ms": 85.9,
+            "min_ms": 32.0
+          },
+          "tables": {
+            "tables": 0,
+            "rows": null,
+            "supported": true,
+            "ms": 6253.6
+          }
+        },
+        "chevening-europe-2026": {
+          "pages": 8,
+          "empty_pages": 0,
+          "chars": 10885,
+          "words": 1545,
+          "heading_like_lines": 0,
+          "bullet_lines": {
+            "inline": 0,
+            "orphan": 21
+          },
+          "replacement_chars": 0,
+          "probes": {
+            "found": 4,
+            "total": 4,
+            "ordered": true
+          },
+          "latency": {
+            "runs": 5,
+            "median_ms": 85.7,
+            "p95_ms": 94.3,
+            "min_ms": 24.6
+          },
+          "tables": {
+            "tables": 3,
+            "rows": null,
+            "supported": true,
+            "ms": 6204.4
+          }
+        },
+        "erasmus-corrigendum-2025": {
+          "pages": 7,
+          "empty_pages": 0,
+          "chars": 7529,
+          "words": 1096,
+          "heading_like_lines": 6,
+          "bullet_lines": {
+            "inline": 0,
+            "orphan": 14
+          },
+          "replacement_chars": 0,
+          "probes": {
+            "found": 3,
+            "total": 3,
+            "ordered": true
+          },
+          "latency": {
+            "runs": 5,
+            "median_ms": 23.3,
+            "p95_ms": 85.5,
+            "min_ms": 21.2
+          },
+          "tables": {
+            "tables": 1,
+            "rows": null,
+            "supported": true,
+            "ms": 6181.5
+          }
+        }
+      },
+      "failure_modes": {
+        "corrupt": {
+          "outcome": "raises",
+          "error": "FileDataError"
+        },
+        "empty": {
+          "outcome": "raises",
+          "error": "EmptyFileError"
+        },
+        "truncated": {
+          "outcome": "ok",
+          "pages": 8,
+          "chars": 8307
+        },
+        "blank": {
+          "outcome": "ok",
+          "pages": 1,
+          "chars": 0
+        }
+      }
+    }
+  }
+}
