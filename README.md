@@ -111,6 +111,8 @@ Fetch notes:
 - The 9 new pages were also saved via a text fetcher from the same official URLs on 2026-11-18, recorded the same way, with the reason per page (thin or JS-rendered pages for Gates Cambridge, Rhodes, Knight-Hennessy, Schwarzman, and Commonwealth Shared; direct fetch timed out for RTP).
 - No Reddit data. No tutorial corpus. No scraped private data.
 
+Corpus manifest (scale-up Step 1): `data/corpus_manifest.json` is the versioned contract for the corpus, rebuilt by `python -m scripts.build_manifest` from `data/sources.json` plus the extracted text under `data/raw/`. Each document records slug, title, source URL, document type, char count, SHA-256 of the extracted text, and fetch metadata. The `corpus_version` is a hash of the sorted per-document hashes, so the same corpus always yields the same version and any content change yields a new one. The builder fails loudly on a duplicate slug, duplicate document content, missing or empty extracted text, or a missing source field. Current corpus: 19 documents, 174,447 chars, corpus version `13cf2b2bdaf70059` (measured 13 Dec 2026). Every later benchmark should name the corpus version it ran on.
+
 ## How it works
 
 ```
