@@ -1,0 +1,101 @@
+{
+  "documents": {
+    "mext-research-2027": {
+      "url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/01-2027_Research_Guidelines_E.pdf",
+      "pdf_bytes": 416454,
+      "pdf_sha256": "41121b625bd81fafb422d3fad5dac97105fb7a4bdb9b3029a277428a63f94fde",
+      "page_count": 11,
+      "empty_pages": 0,
+      "chars": 52191,
+      "words": 8066,
+      "parser": "pypdf",
+      "parser_version": "7.3.1",
+      "probes": {
+        "found": 3,
+        "total": 3,
+        "ordered": true
+      },
+      "latency": {
+        "runs": 5,
+        "median_ms": 2119.6,
+        "p95_ms": 2272.7
+      }
+    },
+    "chevening-terms-2026": {
+      "url": "https://www.chevening.org/wp-content/uploads/2026/08/Terms-Conditions-Scholarships_-August-2026-1.pdf",
+      "pdf_bytes": 252108,
+      "pdf_sha256": "86e3f1767e526c931998bcb5b7157b031d0355ff74e960e1fa9a015763d700b3",
+      "page_count": 8,
+      "empty_pages": 0,
+      "chars": 24424,
+      "words": 4062,
+      "parser": "pypdf",
+      "parser_version": "7.3.1",
+      "probes": {
+        "found": 3,
+        "total": 3,
+        "ordered": true
+      },
+      "latency": {
+        "runs": 5,
+        "median_ms": 1321.3,
+        "p95_ms": 1428.1
+      }
+    },
+    "chevening-europe-2026": {
+      "url": "https://www.chevening.org/wp-content/uploads/2026/06/Chevening-in-Europe-guidance-for-participating-universities-edited.pdf",
+      "pdf_bytes": 220239,
+      "pdf_sha256": "211a569df60468501ce08861590c045429ea9786f8ebf09c21a34e5b8cb854f2",
+      "page_count": 8,
+      "empty_pages": 0,
+      "chars": 10557,
+      "words": 1545,
+      "parser": "pypdf",
+      "parser_version": "7.3.1",
+      "probes": {
+        "found": 4,
+        "total": 4,
+        "ordered": true
+      },
+      "latency": {
+        "runs": 5,
+        "median_ms": 901.4,
+        "p95_ms": 1896.6
+      }
+    },
+    "erasmus-corrigendum-2025": {
+      "url": "https://erasmus-plus.ec.europa.eu/sites/default/files/2025-01/Corrigendum-1-2025-Programme-Guide-en.pdf",
+      "pdf_bytes": 526245,
+      "pdf_sha256": "e902ca8bd8a53fb2983751a6cb74d4adbfa71bf333dbe554bb558b8e38090b79",
+      "page_count": 7,
+      "empty_pages": 0,
+      "chars": 7214,
+      "words": 1096,
+      "parser": "pypdf",
+      "parser_version": "7.3.1",
+      "probes": {
+        "found": 3,
+        "total": 3,
+        "ordered": true
+      },
+      "latency": {
+        "runs": 5,
+        "median_ms": 413.9,
+        "p95_ms": 581.9
+      }
+    }
+  },
+  "totals": {
+    "documents": 4,
+    "pages": 34,
+    "empty_pages": 0,
+    "chars": 94386,
+    "words": 14769,
+    "median_ms_total": 4756.2
+  },
+  "sample_manifest": {
+    "document_count": 4,
+    "total_chars": 94386,
+    "corpus_version": "9359cc6f3f7c72bb"
+  }
+}

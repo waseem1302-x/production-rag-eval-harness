@@ -110,11 +110,15 @@ def test_empty_corpus_fails_loudly(tmp_path):
         build_manifest([], raw_dir=tmp_path)
 
 
-def test_document_type_is_carried_when_declared(tmp_path):
+def test_pdf_without_ingestion_metadata_fails_loudly(tmp_path):
+    # Since PDF ingestion landed (micro 3), declaring "pdf" is not
+    # enough: page count, per-page chars, parser and the PDF bytes
+    # on disk must all check out. Full PDF manifest coverage is in
+    # tests/test_pdf_ingestion.py.
     _write_doc(tmp_path, "guide", "PDF guide text.")
-    manifest = build_manifest(
-        [_source("guide", document_type="pdf")], raw_dir=tmp_path)
-    assert manifest["documents"][0]["document_type"] == "pdf"
+    with pytest.raises(ManifestError, match="page_count"):
+        build_manifest(
+            [_source("guide", document_type="pdf")], raw_dir=tmp_path)
 
 
 def test_committed_manifest_matches_current_corpus():
