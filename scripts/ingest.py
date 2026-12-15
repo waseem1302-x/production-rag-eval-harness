@@ -17,6 +17,9 @@ if __name__ == "__main__":
             print(f"{source['slug']}: kept existing browser-text-fetch (direct HTTP fetch blocked or thin)")
             continue
         record = fetch_one(source)
+        pages = (f" pages={record['page_count']}"
+                 if record.get("page_count") else "")
         print(f"{source['slug']}: http={record.get('http_status')} "
-              f"chars={record.get('chars')} method={record.get('fetch_method')} "
+              f"chars={record.get('chars')}{pages} "
+              f"method={record.get('fetch_method')} "
               f"{record.get('error', '')}")

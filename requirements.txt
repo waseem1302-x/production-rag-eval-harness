@@ -19,3 +19,4 @@ transformers==5.23.0
 torch==2.15.0+cpu
 faiss-cpu==1.16.0
 pytest==9.2.0
+pypdf==7.3.1
