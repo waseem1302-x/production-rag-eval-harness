@@ -1,0 +1,69 @@
+{
+  "thresholds": {
+    "shingle_size": 5,
+    "min_shingles": 20,
+    "jaccard": 0.85,
+    "containment": 0.9
+  },
+  "corpus": {
+    "documents": 19,
+    "pairs_compared": 171,
+    "most_similar_legit_pairs": [
+      {
+        "slugs": [
+          "si-pioneering-women",
+          "sweden-si"
+        ],
+        "jaccard": 0.2394,
+        "containment": 0.6045
+      },
+      {
+        "slugs": [
+          "erasmus-mundus",
+          "erasmus-mundus-org"
+        ],
+        "jaccard": 0.0171,
+        "containment": 0.0519
+      },
+      {
+        "slugs": [
+          "chevening",
+          "erasmus-mundus"
+        ],
+        "jaccard": 0.0014,
+        "containment": 0.0042
+      }
+    ],
+    "near_duplicates_found": [],
+    "pairwise_median_ms": 46.49
+  },
+  "synthetic_from": "rhodes",
+  "synthetic_duplicates": {
+    "formatting_only": {
+      "jaccard": 1.0,
+      "containment": 1.0,
+      "normalised_hash_equal": true,
+      "flagged": true
+    },
+    "one_word_changed": {
+      "jaccard": 0.9988,
+      "containment": 1.0,
+      "flagged": true
+    },
+    "ten_percent_dropped": {
+      "jaccard": 0.9648,
+      "containment": 1.0,
+      "flagged": true
+    },
+    "excerpt_contained": {
+      "jaccard": 0.047,
+      "containment": 1.0,
+      "flagged": true
+    }
+  },
+  "synthetic_100_documents": {
+    "documents": 100,
+    "tokens_each": 2000,
+    "pairwise_median_ms": 1343.28
+  }
+}
