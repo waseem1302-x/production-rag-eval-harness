@@ -15,10 +15,27 @@ rebuilds it from `data/sources.json` plus the extracted text and
 metadata already saved under `data/raw/`. The corpus version is a
 hash of the sorted per-document content hashes, so the same corpus
 always produces the same version, on any machine, in any order.
+
+Duplicate and version handling (micro 4): an exact hash only catches
+a byte-identical copy. Corpus growth produces softer duplicates, so
+the builder also refuses a second slug for the same source URL, text
+that is identical once case, whitespace and punctuation are removed,
+and near-duplicate text measured by word-shingle similarity (last
+year's guideline beside this year's, a short page contained in a
+long one). Thresholds sit in the measured gap between the most
+similar legitimate pair in the 19-document corpus (Jaccard 0.2394,
+containment 0.6045) and a one-word-changed copy (Jaccard 0.9988);
+see benchmarks/results/duplicate_version.md. When content does
+change, `diff_manifests` names exactly what was added, removed,
+changed, renamed or left unchanged, so a new corpus version is
+never a silent one.
 """
 import hashlib
+import itertools
 import json
+import re
 from pathlib import Path
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from .config import RAW_DIR, SOURCES_FILE
 
@@ -33,6 +50,18 @@ REQUIRED_SOURCE_FIELDS = ("slug", "title", "source_url")
 DEFAULT_DOCUMENT_TYPE = "web_page"
 SUPPORTED_DOCUMENT_TYPES = ("web_page", "pdf")
 
+# Near-duplicate detection: 5-word shingles, compared pairwise.
+# Jaccard catches two versions of one document; containment catches a
+# short document wholly inside a long one, where Jaccard stays low.
+# Below the shingle floor similarity is noise, so tiny documents rely
+# on the normalised hash alone.
+SHINGLE_SIZE = 5
+MIN_SHINGLES = 20
+NEAR_DUPLICATE_JACCARD = 0.85
+NEAR_DUPLICATE_CONTAINMENT = 0.90
+
+_TOKEN_RE = re.compile(r"[^\W_]+", re.UNICODE)
+
 
 class ManifestError(ValueError):
     """The corpus cannot be manifested as-is. The message says why."""
@@ -41,6 +70,63 @@ class ManifestError(ValueError):
 def content_sha256(text: str) -> str:
     """Hash of the extracted text exactly as stored on disk."""
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def _tokens(text: str) -> list[str]:
+    return _TOKEN_RE.findall(text.lower())
+
+
+def normalised_content_sha256(text: str) -> str:
+    """Hash of the token stream: case, whitespace and punctuation
+    removed, words kept. Two fetches of one page that differ only in
+    formatting hash identically here while content_sha256 differs."""
+    return hashlib.sha256(
+        " ".join(_tokens(text)).encode("utf-8")).hexdigest()
+
+
+def normalise_source_url(url: str) -> str:
+    """Canonical form for duplicate-source detection.
+
+    Scheme and host case, a trailing slash, the fragment and utm_*
+    tracking parameters do not make a new source; a meaningful query
+    parameter does. Two versions of one page must replace each other
+    under one slug, never coexist under two.
+    """
+    parts = urlsplit(url.strip())
+    query = urlencode(sorted(
+        (key, value) for key, value in parse_qsl(parts.query)
+        if not key.lower().startswith("utm_")))
+    path = parts.path.rstrip("/") or "/"
+    return urlunsplit((parts.scheme.lower(), parts.netloc.lower(),
+                       path, query, ""))
+
+
+def _shingles(text: str) -> set[tuple[str, ...]]:
+    words = _tokens(text)
+    return {tuple(words[i:i + SHINGLE_SIZE])
+            for i in range(max(0, len(words) - SHINGLE_SIZE + 1))}
+
+
+def find_near_duplicates(texts: dict[str, str]) -> list[dict]:
+    """Pairs whose shingle similarity marks them as one document
+    counted twice. Deterministic order, measured scores attached."""
+    shingles = {slug: _shingles(text) for slug, text in texts.items()}
+    pairs = []
+    for slug_a, slug_b in itertools.combinations(sorted(texts), 2):
+        set_a, set_b = shingles[slug_a], shingles[slug_b]
+        if min(len(set_a), len(set_b)) < MIN_SHINGLES:
+            continue
+        shared = len(set_a & set_b)
+        jaccard = shared / len(set_a | set_b)
+        containment = shared / min(len(set_a), len(set_b))
+        if (jaccard >= NEAR_DUPLICATE_JACCARD
+                or containment >= NEAR_DUPLICATE_CONTAINMENT):
+            pairs.append({
+                "slugs": [slug_a, slug_b],
+                "jaccard": round(jaccard, 4),
+                "containment": round(containment, 4),
+            })
+    return pairs
 
 
 def corpus_version(documents: list[dict]) -> str:
@@ -62,15 +148,19 @@ def build_manifest(sources: list[dict], raw_dir: Path = RAW_DIR) -> dict:
     """Build the manifest dict from source records + raw files.
 
     Raises ManifestError, listing every problem found, when a source
-    is missing a required field, a slug is duplicated, the extracted
-    text file is missing or empty, or two documents carry identical
-    extracted text (a duplicate document would double-count in
-    retrieval and quietly inflate recall).
+    is missing a required field, a slug or source URL is duplicated,
+    the extracted text file is missing or empty, two documents carry
+    identical or normalised-identical text, or two documents are
+    near-duplicates by shingle similarity (a duplicate document
+    would double-count in retrieval and quietly inflate recall).
     """
     problems: list[str] = []
     documents: list[dict] = []
+    texts: dict[str, str] = {}
     seen_slugs: dict[str, int] = {}
+    seen_urls: dict[str, str] = {}
     seen_hashes: dict[str, str] = {}
+    seen_normalised: dict[str, str] = {}
 
     for position, source in enumerate(sources):
         slug = source.get("slug")
@@ -87,6 +177,14 @@ def build_manifest(sources: list[dict], raw_dir: Path = RAW_DIR) -> dict:
             continue
         seen_slugs[slug] = position
 
+        normalised_url = normalise_source_url(source["source_url"])
+        if normalised_url in seen_urls:
+            problems.append(
+                f"{slug}: duplicate source_url {normalised_url} "
+                f"already used by {seen_urls[normalised_url]!r}")
+            continue
+        seen_urls[normalised_url] = slug
+
         text_path = raw_dir / f"{slug}.txt"
         if not text_path.is_file():
             problems.append(f"{slug}: extracted text missing ({text_path})")
@@ -102,7 +200,16 @@ def build_manifest(sources: list[dict], raw_dir: Path = RAW_DIR) -> dict:
                 f"{slug}: identical extracted text to "
                 f"{seen_hashes[digest]!r} (duplicate document)")
             continue
+        normalised = normalised_content_sha256(text)
+        if normalised in seen_normalised:
+            problems.append(
+                f"{slug}: normalised duplicate of "
+                f"{seen_normalised[normalised]!r} (same words, "
+                "formatting only differs)")
+            continue
         seen_hashes[digest] = slug
+        seen_normalised[normalised] = slug
+        texts[slug] = text
 
         document_type = source.get("document_type",
                                    DEFAULT_DOCUMENT_TYPE)
@@ -134,6 +241,14 @@ def build_manifest(sources: list[dict], raw_dir: Path = RAW_DIR) -> dict:
                 continue
             document.update(pdf_fields)
         documents.append(document)
+
+    accepted = {doc["slug"]: texts[doc["slug"]] for doc in documents}
+    for pair in find_near_duplicates(accepted):
+        slug_a, slug_b = pair["slugs"]
+        problems.append(
+            f"{slug_b}: near-duplicate of {slug_a!r} "
+            f"(jaccard {pair['jaccard']}, "
+            f"containment {pair['containment']})")
 
     if problems:
         raise ManifestError(
@@ -217,3 +332,63 @@ def write_manifest(manifest: dict, path: Path = MANIFEST_FILE) -> Path:
         json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8")
     return path
+
+
+def diff_manifests(old: dict, new: dict) -> dict:
+    """Classify every document between two corpus versions.
+
+    A slug present in both with a new hash is changed (a new version
+    of that source); a hash that moved to a new slug is renamed, not
+    an add plus a remove, so incremental ingestion later can reuse
+    its chunks. Everything else is added, removed or unchanged.
+    """
+    old_docs = {doc["slug"]: doc["sha256"] for doc in old["documents"]}
+    new_docs = {doc["slug"]: doc["sha256"] for doc in new["documents"]}
+    unchanged = sorted(slug for slug in old_docs.keys() & new_docs.keys()
+                       if old_docs[slug] == new_docs[slug])
+    changed = sorted(slug for slug in old_docs.keys() & new_docs.keys()
+                     if old_docs[slug] != new_docs[slug])
+    removed = sorted(old_docs.keys() - new_docs.keys())
+    added = sorted(new_docs.keys() - old_docs.keys())
+
+    renamed = []
+    added_by_hash: dict[str, list[str]] = {}
+    for slug in added:
+        added_by_hash.setdefault(new_docs[slug], []).append(slug)
+    still_removed = []
+    for slug in removed:
+        candidates = added_by_hash.get(old_docs[slug])
+        if candidates:
+            renamed.append({"from": slug, "to": candidates.pop(0)})
+        else:
+            still_removed.append(slug)
+    renamed_to = {entry["to"] for entry in renamed}
+
+    return {
+        "old_version": old.get("corpus_version"),
+        "new_version": new.get("corpus_version"),
+        "version_changed": (old.get("corpus_version")
+                            != new.get("corpus_version")),
+        "schema_changed": (old.get("schema_version")
+                           != new.get("schema_version")),
+        "added": [slug for slug in added if slug not in renamed_to],
+        "removed": still_removed,
+        "changed": changed,
+        "renamed": renamed,
+        "unchanged": unchanged,
+    }
+
+
+def format_manifest_diff(diff: dict) -> str:
+    """One-screen summary printed whenever the manifest is rebuilt."""
+    lines = [f"corpus_version: {diff['old_version']} -> "
+             f"{diff['new_version']}"]
+    if diff["schema_changed"]:
+        lines.append("schema_version changed")
+    for key in ("added", "removed", "changed"):
+        if diff[key]:
+            lines.append(f"{key}: {', '.join(diff[key])}")
+    for entry in diff["renamed"]:
+        lines.append(f"renamed: {entry['from']} -> {entry['to']}")
+    lines.append(f"unchanged: {len(diff['unchanged'])}")
+    return "\n".join(lines)
