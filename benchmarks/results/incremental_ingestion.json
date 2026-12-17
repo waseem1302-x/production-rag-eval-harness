@@ -1,0 +1,44 @@
+{
+  "corpus_version": "13cf2b2bdaf70059",
+  "documents": 19,
+  "embedder": "all-MiniLM-L6-v2",
+  "chunk_tokens": 512,
+  "repeats": 3,
+  "changed_document": "gates-cambridge",
+  "full_build": {
+    "median_ms": 16161.76,
+    "mode": "full",
+    "documents": 19,
+    "chunks": 101,
+    "chunks_embedded": 101,
+    "chunks_reused": 0
+  },
+  "noop_rebuild": {
+    "median_ms": 20.57,
+    "mode": "incremental",
+    "documents": 19,
+    "chunks": 101,
+    "chunks_embedded": 0,
+    "chunks_reused": 101
+  },
+  "one_document_changed": {
+    "median_ms": 498.77,
+    "mode": "incremental",
+    "documents": 19,
+    "chunks": 101,
+    "chunks_embedded": 2,
+    "chunks_reused": 99
+  },
+  "one_document_added": {
+    "median_ms": 692.74,
+    "mode": "incremental",
+    "documents": 20,
+    "chunks": 105,
+    "chunks_embedded": 4,
+    "chunks_reused": 101
+  },
+  "equivalence": {
+    "chunks_identical_to_full_rebuild": true,
+    "max_vector_abs_diff": 0.0
+  }
+}
