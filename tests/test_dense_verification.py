@@ -218,6 +218,21 @@ def test_verification_abstains_on_unknown_scholarship_subject():
     assert check["reason"] == "unanswered_scholarship_subject"
 
 
+def test_verification_abstains_when_only_generic_name_term_appears():
+    # Corpus growth batch 1 (18 Dec 2026): the Swiss Excellence page
+    # entered the corpus and its "scholarship awards" sentence passed
+    # the old any-stem check for o06 ({australia, award}), dropping
+    # abstention from 1.0 to 0.857. Every name stem must now appear.
+    check = verify_answer_relevance(
+        O06,
+        ["By the end of May at the latest, the FCS will announce its "
+         "decisions regarding the scholarship awards for the "
+         "following academic year."],
+        dense_sims={"x": 0.64})
+    assert check["answers"] is False
+    assert check["reason"] == "unanswered_scholarship_subject"
+
+
 def test_verification_passes_when_subject_sentence_names_it():
     check = verify_answer_relevance(
         O06,

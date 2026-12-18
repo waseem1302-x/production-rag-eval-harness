@@ -46,6 +46,27 @@ OLD_DOC_CHUNKS = {
     "hkpfs": 2, "mext": 5,
 }
 
+# Scale-up corpus growth batch 1 (18 Dec 2026): 19 -> 29 documents,
+# 101 -> 131 chunks. Ten new official programme pages, each fetched
+# live over HTTP 200 from the programme's own or government site.
+# Growth again broke abstention mid-step (1.0 -> 0.857): the Swiss
+# Excellence page's "scholarship awards" sentence passed the
+# any-stem subject check for o06. The check now requires every
+# name stem; see tests/test_dense_verification.py.
+BATCH1_DOCS = {
+    # slug: (source_url, expected chunks at 512 tokens)
+    "stipendium-hungaricum": ("https://stipendiumhungaricum.hu/", 2),
+    "swiss-excellence": ("https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships", 3),
+    "nl-scholarship": ("https://www.studyinnl.org/finances/holland-scholarship", 3),
+    "humphrey": ("https://www.humphreyfellowship.org/", 3),
+    "adb-japan": ("https://www.adb.org/work-with-us/careers/japan-scholarship-program", 4),
+    "world-bank-scholarships": ("https://www.worldbank.org/en/programs/scholarships", 2),
+    "malaysia-mis": ("https://biasiswa.mohe.gov.my/INTER/", 1),
+    "jasso": ("https://www.studyinjapan.go.jp/en/planning/scholarships/jasso-scholarships/", 5),
+    "deutschlandstipendium": ("https://www.deutschlandstipendium.de/deutschlandstipendium/en/home/home_node.html", 5),
+    "amgen-scholars": ("https://amgenscholars.com/", 2),
+}
+
 # Same patterns as the pre-commit secret scan. Only counts are ever
 # reported — a match must never be printed or stored.
 SECRET_PATTERNS = [
@@ -80,23 +101,27 @@ def test_corpus_size_as_claimed():
     by_doc: dict[str, int] = {}
     for c in chunks:
         by_doc[c["doc"]] = by_doc.get(c["doc"], 0) + 1
-    assert len(by_doc) == 19
-    assert len(chunks) == 101
-    for slug, expected in {**OLD_DOC_CHUNKS, **{s: n for s, (_, n) in NEW_DOCS.items()}}.items():
+    assert len(by_doc) == 29
+    assert len(chunks) == 131
+    for slug, expected in {**OLD_DOC_CHUNKS, **{s: n for s, (_, n) in NEW_DOCS.items()}, **{s: n for s, (_, n) in BATCH1_DOCS.items()}}.items():
         assert by_doc[slug] == expected, (slug, by_doc.get(slug))
 
 
 def test_new_sources_recorded_with_url_and_fetch_date():
     sources = {s["slug"]: s for s in load_sources()}
-    assert len(sources) == 19
+    assert len(sources) == 29
     for slug, (url, _n) in NEW_DOCS.items():
         assert sources[slug]["source_url"] == url, slug
         assert sources[slug]["fetched_at"] == "2026-11-18", slug
+    for slug, (url, _n) in BATCH1_DOCS.items():
+        assert sources[slug]["source_url"] == url, slug
+        assert sources[slug]["fetched_at"] == "2026-12-18", slug
+        assert sources[slug]["reverified_at"] == "2026-12-18", slug
 
 
 def test_no_raw_html_in_corpus():
     assert list(RAW_DIR.glob("*.html")) == []
-    for slug in NEW_DOCS:
+    for slug in {**NEW_DOCS, **BATCH1_DOCS}:
         assert (RAW_DIR / f"{slug}.txt").is_file()
         assert (RAW_DIR / f"{slug}.json").is_file()
 
@@ -104,10 +129,10 @@ def test_no_raw_html_in_corpus():
 def test_no_secret_pattern_in_new_text_files():
     """Grep-count scan only: 0 matches required, values never printed."""
     counts = {}
-    for slug in NEW_DOCS:
+    for slug in {**NEW_DOCS, **BATCH1_DOCS}:
         text = (RAW_DIR / f"{slug}.txt").read_text()
         counts[slug] = sum(len(p.findall(text)) for p in SECRET_PATTERNS)
-    assert counts == {slug: 0 for slug in NEW_DOCS}, counts
+    assert counts == {slug: 0 for slug in {**NEW_DOCS, **BATCH1_DOCS}}, counts
 
 
 # --- new documents are retrievable ----------------------------------------
