@@ -8,7 +8,7 @@
 [![FAISS](https://img.shields.io/badge/FAISS-1.16.0-orange.svg)](https://github.com/facebookresearch/faiss)
 [![pytest](https://img.shields.io/badge/pytest-9.2.0-brightgreen.svg)](https://docs.pytest.org/)
 
-A RAG system over 19 official scholarship pages. It answers only from the fetched corpus, cites the exact chunks it used, checks eligibility before answering when a profile is given, and says "Not found in the corpus" when the evidence is weak.
+A RAG system over 29 official scholarship pages. It answers only from the fetched corpus, cites the exact chunks it used, checks eligibility before answering when a profile is given, and says "Not found in the corpus" when the evidence is weak.
 
 ## At a glance
 
@@ -39,7 +39,7 @@ Final state after the Phase 2 improvement (bullet-list splitting + IDF sentence 
 
 | Metric | Value |
 |---|---|
-| Corpus | 19 documents, 101 chunks |
+| Corpus | 29 documents, 131 chunks (batch 1, 18 Dec 2026; metrics below re-measured on it) |
 | Golden questions | 68 (32 factual + 29 eligibility + 7 out-of-corpus) |
 | recall@3 / recall@5 | 1.0 / 1.0 |
 | Answer-only relevance | 1.0 (61/61) |
@@ -79,7 +79,7 @@ What was not used, and why:
 
 ## Corpus
 
-19 public official scholarship pages, one page per scholarship. All fetched 18 Nov 2026. See `data/sources.json` and `data/raw/*.json` for the exact URL, fetch method, HTTP status, and fetch date of every document. Raw text is saved verbatim and never edited after fetching. No raw HTML is stored (`data/raw/*.html` is gitignored and was removed from history); only extracted `.txt` and metadata `.json`.
+29 public official scholarship pages, one page per scholarship. The first 19 were fetched 18 Nov 2026; batch 1 added 10 more on 18 Dec 2026 (rows 20 to 29 below). See `data/sources.json` and `data/raw/*.json` for the exact URL, fetch method, HTTP status, and fetch date of every document. Raw text is saved verbatim and never edited after fetching. No raw HTML is stored (`data/raw/*.html` is gitignored and was removed from history); only extracted `.txt` and metadata `.json`.
 
 | # | Scholarship | Source |
 |---|---|---|
@@ -102,8 +102,18 @@ What was not used, and why:
 | 17 | Marshall Scholarship | https://marshallscholarship.org/about/ |
 | 18 | Erasmus Mundus Joint Masters (organisations page) | https://erasmus-plus.ec.europa.eu/opportunities/organisations/cooperation-among-organisations-and-institutions/erasmus-mundus-joint-masters |
 | 19 | SI Scholarship Pioneering Women in STEM | https://si.se/en/apply/scholarships/pioneeringwomeninstem/ |
+| 20 | Stipendium Hungaricum (Hungary) | https://stipendiumhungaricum.hu/ |
+| 21 | Swiss Government Excellence Scholarships | https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships |
+| 22 | NL Scholarship (Netherlands) | https://www.studyinnl.org/finances/holland-scholarship |
+| 23 | Hubert H. Humphrey Fellowship (USA) | https://www.humphreyfellowship.org/ |
+| 24 | ADB-Japan Scholarship Program | https://www.adb.org/work-with-us/careers/japan-scholarship-program |
+| 25 | World Bank Scholarships Program | https://www.worldbank.org/en/programs/scholarships |
+| 26 | Malaysia International Scholarship (MIS) | https://biasiswa.mohe.gov.my/INTER/ |
+| 27 | JASSO Scholarships (Japan) | https://www.studyinjapan.go.jp/en/planning/scholarships/jasso-scholarships/ |
+| 28 | Deutschlandstipendium (Germany) | https://www.deutschlandstipendium.de/deutschlandstipendium/en/home/home_node.html |
+| 29 | Amgen Scholars Program | https://amgenscholars.com/ |
 
-Chunk counts at 512 tokens, measured by `scripts.build_index`: chevening 1, sweden-si 12, fulbright 3, daad 1, erasmus-mundus 2, eiffel 3, vanier 1, manaaki 1, hkpfs 2, mext 5, gates-cambridge 2, rhodes 29, knight-hennessy 2, schwarzman 12, commonwealth-shared 12, rtp 4, marshall 2, erasmus-mundus-org 1, si-pioneering-women 6. Total: 101 chunks. Rhodes is 29 chunks because its FAQ page is long (50,171 chars of extracted text).
+Chunk counts at 512 tokens, measured by `scripts.build_index`: chevening 1, sweden-si 12, fulbright 3, daad 1, erasmus-mundus 2, eiffel 3, vanier 1, manaaki 1, hkpfs 2, mext 5, gates-cambridge 2, rhodes 29, knight-hennessy 2, schwarzman 12, commonwealth-shared 12, rtp 4, marshall 2, erasmus-mundus-org 1, si-pioneering-women 6, stipendium-hungaricum 2, swiss-excellence 3, nl-scholarship 3, humphrey 3, adb-japan 4, world-bank-scholarships 2, malaysia-mis 1, jasso 5, deutschlandstipendium 5, amgen-scholars 2. Total: 131 chunks. Rhodes is 29 chunks because its FAQ page is long (50,171 chars of extracted text).
 
 Fetch notes:
 
@@ -111,13 +121,15 @@ Fetch notes:
 - The 9 new pages were also saved via a text fetcher from the same official URLs on 2026-11-18, recorded the same way, with the reason per page (thin or JS-rendered pages for Gates Cambridge, Rhodes, Knight-Hennessy, Schwarzman, and Commonwealth Shared; direct fetch timed out for RTP).
 - No Reddit data. No tutorial corpus. No scraped private data.
 
-Corpus manifest (scale-up Step 1): `data/corpus_manifest.json` is the versioned contract for the corpus, rebuilt by `python -m scripts.build_manifest` from `data/sources.json` plus the extracted text under `data/raw/`. Each document records slug, title, source URL, document type, char count, SHA-256 of the extracted text, and fetch metadata. The `corpus_version` is a hash of the sorted per-document hashes, so the same corpus always yields the same version and any content change yields a new one. The builder fails loudly on a duplicate slug, duplicate document content, missing or empty extracted text, or a missing source field. Current corpus: 19 documents, 174,447 chars, corpus version `13cf2b2bdaf70059` (measured 13 Dec 2026). Every later benchmark should name the corpus version it ran on.
+Corpus manifest (scale-up Step 1): `data/corpus_manifest.json` is the versioned contract for the corpus, rebuilt by `python -m scripts.build_manifest` from `data/sources.json` plus the extracted text under `data/raw/`. Each document records slug, title, source URL, document type, char count, SHA-256 of the extracted text, and fetch metadata. The `corpus_version` is a hash of the sorted per-document hashes, so the same corpus always yields the same version and any content change yields a new one. The builder fails loudly on a duplicate slug, duplicate document content, missing or empty extracted text, or a missing source field. Current corpus: 29 documents, 219,918 chars, corpus version `4be19daa360d5794` (batch 1, measured 18 Dec 2026; the 19-document version was `13cf2b2bdaf70059`). Every later benchmark should name the corpus version it ran on.
 
 PDF ingestion (scale-up Step 1, micro 3): a source declared `"document_type": "pdf"` in `data/sources.json` is fetched and extracted per page with pypdf 7.3.1 (pinned in `requirements.txt`, chosen from the measurement in `benchmarks/results/pdf_parser_measurement.md`), saved as exact PDF bytes plus extracted text plus metadata carrying page count, per-page char counts, the PDF SHA-256 and the parser version. Extraction finishes in memory before any file is written, so a corrupt, truncated, encrypted, blank or near-empty (scanned) PDF fails loudly and a failed re-fetch never overwrites a good earlier ingest. The manifest refuses a PDF document unless its metadata reconstructs the stored text and the PDF on disk hashes to the recorded SHA-256. Measured 15 Dec 2026 on the same four official PDFs as the parser measurement (34 pages, SHA-256 verified identical): 94,386 chars, 14,769 words (identical word count to raw extraction, so normalisation loses no content), 0 empty pages, reading-order probes 13/13, 4,756.2 ms median ingestion total on this shared VM (`benchmarks/results/pdf_ingestion.md`). No PDF is in the corpus yet; corpus growth is its own measured step, so the corpus above is unchanged.
 
 Duplicate and version handling (scale-up Step 1, micro 4): an exact hash only catches a byte-identical copy, so the manifest builder also refuses a second slug for the same source URL (fragment, trailing slash and utm parameters normalised away), text that is identical once case, whitespace and punctuation are removed, and near-duplicate text by 5-word shingle similarity (Jaccard 0.85, containment 0.90, so a short page contained in a long one is caught where Jaccard alone stays low). Thresholds sit in the measured gap between the most similar legitimate pair in the corpus (si-pioneering-women vs sweden-si, Jaccard 0.2394, containment 0.6045) and a one-word-changed copy (Jaccard 0.9988); 171 pairs compared, 0 near-duplicates, corpus version unchanged. Pairwise cost is 46.49 ms at 19 documents and 1,343.28 ms on a synthetic 100-document corpus, fine for a batch manifest build. Rebuilding the manifest prints the diff against the previous version (added, removed, changed, renamed, unchanged), so a new corpus version is never silent (`benchmarks/results/duplicate_version.md`).
 
 Incremental ingestion (scale-up Step 1, micro 5): `python -m scripts.build_index` no longer re-embeds the whole corpus for every growth batch. Each build records `index_state.json` beside the chunks and FAISS index (chunking configuration, embedder, per-document content SHA-256, chunk ids and chunk text hashes), and the next build reuses a document's chunks and vectors only when its hash is unchanged (a rename under a new slug reuses too) and the previous artefacts verify against that state chunk for chunk. Added and changed documents are embedded, removed documents drop out, and corrupt state, tampered chunks, a missing index, a configuration change or `--full` force a full rebuild with the reason printed, never a silent stale index. Embedding happens before any file is written and artefacts are replaced atomically, so a failed embed leaves the previous index untouched; a BM25-only build removes a stale FAISS index instead of leaving it beside new chunks. The build also refuses a corpus on disk that does not match `data/corpus_manifest.json` hash for hash. Measured 17 Dec 2026 on the 19-document corpus, median of 3 runs on this shared VM: full build 16,161.76 ms embedding all 101 chunks, no-op rebuild 20.57 ms embedding 0, one document changed (gates-cambridge) 498.77 ms embedding 2 of 101, one document added 692.74 ms embedding 4 of 105; the incremental result is chunk-identical to a full rebuild with max vector difference 0.0 (`benchmarks/results/incremental_ingestion.md`). Known limit: embedder weights changing under the same model name are not detectable, so `--full` is the escape hatch after a model upgrade.
+
+Corpus growth batch 1 (18 Dec 2026): 19 to 29 documents, 101 to 131 chunks, corpus version `4be19daa360d5794`. Ten new official programme pages fetched live over HTTP 200; candidates that timed out, returned 403/404/412/429, or stated the programme had closed were left out and are listed in `benchmarks/results/corpus_growth_batch1.md`, no weak source taken for the count. Manifest diff: 10 added, 19 unchanged; 406 pairs compared, 0 near-duplicates, closest legitimate pair still si-pioneering-women vs sweden-si at Jaccard 0.2394. Incremental build embedded only the 30 new chunks and reused 101. The existing 68-question golden set re-ran at recall@3/@5 1.0, answer-only 1.0, faithfulness 1.0, eligibility 1.0, but abstention first dipped to 0.857: the new Swiss Excellence page's "scholarship awards" sentence passed the unknown-subject check on the single shared stem "award" for the Australia Awards question. The check now requires every name stem, abstention is back to 1.0 (7/7), and the dip is recorded in the benchmark file, not hidden. Eligibility rules and golden questions for the new 10 are not authored yet; that is the evaluation growth point, so their verdict stays unknown by design.
 
 ## How it works
 

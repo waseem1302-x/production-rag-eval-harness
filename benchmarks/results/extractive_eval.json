@@ -16,10 +16,10 @@
       "expected_doc": "chevening",
       "found_doc_top5": [
         "chevening",
-        "gates-cambridge",
-        "knight-hennessy",
-        "daad",
-        "rhodes"
+        "deutschlandstipendium",
+        "swiss-excellence",
+        "deutschlandstipendium",
+        "swiss-excellence"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -35,10 +35,10 @@
       "expected_doc": "chevening",
       "found_doc_top5": [
         "chevening",
-        "rhodes",
         "commonwealth-shared",
         "rhodes",
-        "gates-cambridge"
+        "gates-cambridge",
+        "deutschlandstipendium"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -57,7 +57,7 @@
         "sweden-si",
         "sweden-si",
         "si-pioneering-women",
-        "rtp"
+        "sweden-si"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -92,10 +92,10 @@
       "expected_doc": "fulbright",
       "found_doc_top5": [
         "fulbright",
+        "humphrey",
         "erasmus-mundus-org",
-        "si-pioneering-women",
-        "sweden-si",
-        "erasmus-mundus"
+        "erasmus-mundus",
+        "sweden-si"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -111,10 +111,10 @@
       "expected_doc": "fulbright",
       "found_doc_top5": [
         "fulbright",
-        "eiffel",
-        "rhodes",
-        "rhodes",
-        "gates-cambridge"
+        "swiss-excellence",
+        "swiss-excellence",
+        "deutschlandstipendium",
+        "rhodes"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -130,8 +130,8 @@
       "expected_doc": "daad",
       "found_doc_top5": [
         "daad",
-        "sweden-si",
-        "sweden-si",
+        "deutschlandstipendium",
+        "deutschlandstipendium",
         "sweden-si",
         "sweden-si"
       ],
@@ -149,10 +149,10 @@
       "expected_doc": "daad",
       "found_doc_top5": [
         "daad",
-        "rtp",
+        "deutschlandstipendium",
+        "malaysia-mis",
         "sweden-si",
-        "si-pioneering-women",
-        "erasmus-mundus"
+        "world-bank-scholarships"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -170,8 +170,8 @@
         "erasmus-mundus",
         "erasmus-mundus-org",
         "erasmus-mundus",
-        "sweden-si",
-        "si-pioneering-women"
+        "nl-scholarship",
+        "deutschlandstipendium"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -208,8 +208,8 @@
         "eiffel",
         "eiffel",
         "eiffel",
-        "erasmus-mundus-org",
-        "vanier"
+        "swiss-excellence",
+        "swiss-excellence"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -226,9 +226,9 @@
       "found_doc_top5": [
         "eiffel",
         "eiffel",
-        "eiffel",
-        "sweden-si",
-        "sweden-si"
+        "swiss-excellence",
+        "deutschlandstipendium",
+        "deutschlandstipendium"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -244,10 +244,10 @@
       "expected_doc": "vanier",
       "found_doc_top5": [
         "vanier",
-        "gates-cambridge",
+        "deutschlandstipendium",
+        "deutschlandstipendium",
         "commonwealth-shared",
-        "eiffel",
-        "rtp"
+        "eiffel"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -264,9 +264,9 @@
       "found_doc_top5": [
         "vanier",
         "rhodes",
+        "swiss-excellence",
         "rhodes",
-        "rhodes",
-        "rhodes"
+        "deutschlandstipendium"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -304,7 +304,7 @@
         "hkpfs",
         "schwarzman",
         "commonwealth-shared",
-        "schwarzman"
+        "knight-hennessy"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -342,7 +342,7 @@
         "sweden-si",
         "commonwealth-shared",
         "sweden-si",
-        "si-pioneering-women"
+        "adb-japan"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -377,15 +377,15 @@
       "expected_doc": "mext",
       "found_doc_top5": [
         "mext",
+        "amgen-scholars",
         "mext",
         "rtp",
-        "commonwealth-shared",
-        "rtp"
+        "commonwealth-shared"
       ],
       "recall@3": true,
       "recall@5": true,
       "found": true,
-      "answer": "They are Research students, Teacher training students, Undergraduate students, Japanese studies students, college of technology students, Specialized training college students, and Young Leaders Program (YLP) students. Research students. Undergraduate students. Undergraduate level. Only a select number of universities approved by the MEXT can make recommendations to the MEXT, and only those universities that are judged to be outstanding and deserving of the scholarship can make recommendations to the MEXT.",
+      "answer": "Programs offered within this scheme are Research students, Undergraduate students, Japanese and Japanese culture students, as well as College of Technology. They are Research students, Teacher training students, Undergraduate students, Japanese studies students, college of technology students, Specialized training college students, and Young Leaders Program (YLP) students. Research students. Undergraduate students. Undergraduate level.",
       "answer_relevant": true,
       "answer_only_relevant": true,
       "eligibility_verdict": null
@@ -399,7 +399,7 @@
         "rhodes",
         "rhodes",
         "commonwealth-shared",
-        "rhodes"
+        "commonwealth-shared"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -415,8 +415,8 @@
       "expected_doc": "vanier",
       "found_doc_top5": [
         "vanier",
-        "sweden-si",
-        "si-pioneering-women",
+        "deutschlandstipendium",
+        "nl-scholarship",
         "sweden-si",
         "sweden-si"
       ],
@@ -456,7 +456,7 @@
         "sweden-si",
         "sweden-si",
         "sweden-si",
-        "sweden-si"
+        "si-pioneering-women"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -472,8 +472,8 @@
       "expected_doc": "vanier",
       "found_doc_top5": [
         "vanier",
+        "deutschlandstipendium",
         "si-pioneering-women",
-        "sweden-si",
         "sweden-si",
         "eiffel"
       ],
@@ -510,9 +510,9 @@
       "expected_doc": "manaaki",
       "found_doc_top5": [
         "manaaki",
+        "sweden-si",
+        "jasso",
         "si-pioneering-women",
-        "sweden-si",
-        "sweden-si",
         "sweden-si"
       ],
       "recall@3": true,
@@ -550,7 +550,7 @@
         "eiffel",
         "eiffel",
         "eiffel",
-        "sweden-si",
+        "deutschlandstipendium",
         "sweden-si"
       ],
       "recall@3": true,
@@ -567,9 +567,9 @@
       "expected_doc": "fulbright",
       "found_doc_top5": [
         "fulbright",
+        "deutschlandstipendium",
         "erasmus-mundus",
         "si-pioneering-women",
-        "erasmus-mundus",
         "sweden-si"
       ],
       "recall@3": true,
@@ -586,10 +586,10 @@
       "expected_doc": "vanier",
       "found_doc_top5": [
         "vanier",
-        "commonwealth-shared",
-        "si-pioneering-women",
-        "sweden-si",
-        "rhodes"
+        "deutschlandstipendium",
+        "swiss-excellence",
+        "nl-scholarship",
+        "si-pioneering-women"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -700,9 +700,9 @@
       "expected_doc": "knight-hennessy",
       "found_doc_top5": [
         "knight-hennessy",
-        "rhodes",
-        "rhodes",
+        "deutschlandstipendium",
         "sweden-si",
+        "gates-cambridge",
         "rhodes"
       ],
       "recall@3": true,
@@ -719,9 +719,9 @@
       "expected_doc": "knight-hennessy",
       "found_doc_top5": [
         "knight-hennessy",
+        "deutschlandstipendium",
         "commonwealth-shared",
-        "si-pioneering-women",
-        "sweden-si",
+        "deutschlandstipendium",
         "sweden-si"
       ],
       "recall@3": true,
@@ -760,7 +760,7 @@
         "commonwealth-shared",
         "commonwealth-shared",
         "commonwealth-shared",
-        "commonwealth-shared"
+        "deutschlandstipendium"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -798,7 +798,7 @@
         "rtp",
         "rtp",
         "rtp",
-        "commonwealth-shared"
+        "swiss-excellence"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -817,7 +817,7 @@
         "rtp",
         "rtp",
         "rtp",
-        "si-pioneering-women"
+        "deutschlandstipendium"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -834,8 +834,8 @@
       "found_doc_top5": [
         "marshall",
         "marshall",
+        "deutschlandstipendium",
         "si-pioneering-women",
-        "erasmus-mundus",
         "sweden-si"
       ],
       "recall@3": true,
@@ -853,7 +853,7 @@
       "found_doc_top5": [
         "marshall",
         "si-pioneering-women",
-        "erasmus-mundus",
+        "sweden-si",
         "sweden-si",
         "sweden-si"
       ],
@@ -930,7 +930,7 @@
         "schwarzman",
         "schwarzman",
         "schwarzman",
-        "schwarzman",
+        "deutschlandstipendium",
         "schwarzman"
       ],
       "recall@3": true,
@@ -947,10 +947,10 @@
       "expected_doc": "vanier",
       "found_doc_top5": [
         "vanier",
-        "sweden-si",
+        "swiss-excellence",
         "fulbright",
         "sweden-si",
-        "sweden-si"
+        "deutschlandstipendium"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -966,15 +966,15 @@
       "expected_doc": "eiffel",
       "found_doc_top5": [
         "eiffel",
-        "eiffel",
         "rhodes",
         "gates-cambridge",
-        "rtp"
+        "rtp",
+        "commonwealth-shared"
       ],
       "recall@3": true,
       "recall@5": true,
       "found": true,
-      "answer": "France Excellence Eiffel scholarship holders receive a monthly allowance of \u20ac1,200 (from January 2026), to which is added several services: International transportation, national transportation, insurance, housing searches, cultural activities, etc. France Excellence Eiffel scholarship holders receive a monthly stipend of \u20ac2,000 (from January 2026) to which is added several services:: international transportation, national transportation, insurance, housing searches, cultural activities, etc. The France Excellence Eiffel scholarship program is a tool developed by the French Ministry of Foreign Affairs to assist French institutions of higher education in attracting the best foreign students to Master's and Doctoral/Phd degree programs. Developed by the Ministry of Foreign Affairs, the France Excellence Eiffel Scholarship Program provides annual training for future foreign decision-makers in the public and private sectors in degree programs at the Master's and Doctoral levels. The two main disciplinary fields for the France Excellence Eiffel scholarships cover the following seven areas of study for the Master's and Doctorate elements: For Science and Technology.",
+      "answer": "France Excellence Eiffel scholarship holders receive a monthly allowance of \u20ac1,200 (from January 2026), to which is added several services: International transportation, national transportation, insurance, housing searches, cultural activities, etc. France Excellence Eiffel scholarship holders receive a monthly stipend of \u20ac2,000 (from January 2026) to which is added several services:: international transportation, national transportation, insurance, housing searches, cultural activities, etc. The France Excellence Eiffel scholarship is awarded for a period of maximum 12 to 36 months starting on September 1 of the year the scholarship is awarded. How to apply for the France Excellence Eiffel scholarship. The institution accepts and supports your application for the France Excellence Eiffel scholarship.",
       "answer_relevant": true,
       "answer_only_relevant": true,
       "eligibility_verdict": null
@@ -1083,7 +1083,7 @@
         "commonwealth-shared",
         "sweden-si",
         "commonwealth-shared",
-        "sweden-si"
+        "rtp"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -1121,7 +1121,7 @@
         "marshall",
         "commonwealth-shared",
         "rtp",
-        "hkpfs"
+        "swiss-excellence"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -1138,9 +1138,9 @@
       "found_doc_top5": [
         "erasmus-mundus-org",
         "erasmus-mundus",
+        "jasso",
         "rhodes",
-        "sweden-si",
-        "rtp"
+        "deutschlandstipendium"
       ],
       "recall@3": true,
       "recall@5": true,

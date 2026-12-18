@@ -131,7 +131,7 @@ def test_committed_manifest_matches_current_corpus():
     committed = load_manifest()
     rebuilt = build_manifest(load_sources())
     assert committed == rebuilt
-    assert committed["document_count"] == 19
+    assert committed["document_count"] == 29  # batch 1, 18 Dec 2026
     assert committed["corpus_version"] == corpus_version(
         committed["documents"])
     for doc in committed["documents"]:

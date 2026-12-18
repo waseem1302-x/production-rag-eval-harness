@@ -101,6 +101,22 @@ DOC_ALIASES = {
     "rtp": "rtp", "marshall": "marshall",
     "emjm": "erasmus-mundus-org",
     "pioneering": "si-pioneering-women",
+    # Corpus growth batch 1 (18 Dec 2026): aliases for the 10 new
+    # documents, so a question naming one is owned by the doc-name
+    # gate instead of the unknown-subject check. "japan" is left
+    # unmapped on purpose: MEXT, JASSO and ADB-Japan all carry it,
+    # so it names no single document; "adb" and "jasso" do.
+    "stipendium": "stipendium-hungaricum",
+    "hungaricum": "stipendium-hungaricum",
+    "swiss": "swiss-excellence",
+    "netherlands": "nl-scholarship", "dutch": "nl-scholarship",
+    "humphrey": "humphrey",
+    "adb": "adb-japan",
+    "world": "world-bank-scholarships",
+    "malaysia": "malaysia-mis", "mis": "malaysia-mis",
+    "jasso": "jasso",
+    "deutschlandstipendium": "deutschlandstipendium",
+    "amgen": "amgen-scholars",
 }
 
 
@@ -314,8 +330,14 @@ def verify_answer_relevance(question: str, sentences: list[str],
        "deadline" and "2027" but never name Australia Awards.
        The check is skipped when a known document is named — the
        doc-name gate already restricts the candidates to it — and
-       it looks for name *terms*, not the scholarship as an entity:
-       a sentence mentioning only "Awards" would pass it.
+       it looks for name *terms*, not the scholarship as an entity.
+       Every name stem must appear: batch 1 corpus growth
+       (18 Dec 2026) showed a Swiss Excellence sentence mentioning
+       only "scholarship awards" passing the old any-stem check for
+       o06, dropping abstention to 0.857; requiring all stems
+       ({australia, award}) refuses it again. The remaining limit:
+       the stems may sit in different sentences about different
+       things, so this is still term matching, not entity proof.
 
     `dense_sims`, when given, is a sentence -> cosine map (tests
     inject it so they need no model); otherwise the sims are
@@ -337,7 +359,7 @@ def verify_answer_relevance(question: str, sentences: list[str],
                 "best_sim": best_sim}
     if not _named_docs(question):
         name_stems = _named_scholarship_stems(question)
-        if name_stems and not (name_stems & _stems(" ".join(sentences))):
+        if name_stems and not name_stems <= _stems(" ".join(sentences)):
             return {"answers": False,
                     "reason": "unanswered_scholarship_subject",
                     "best_sim": best_sim}

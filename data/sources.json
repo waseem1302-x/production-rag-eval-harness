@@ -76,7 +76,7 @@
   {
     "slug": "knight-hennessy",
     "source_url": "https://knight-hennessy.stanford.edu/program-overview/funding",
-    "title": "Knight-Hennessy Scholars \u2014 Funding (Stanford)",
+    "title": "Knight-Hennessy Scholars — Funding (Stanford)",
     "fetched_at": "2026-11-18",
     "reverified_at": "2026-11-18"
   },
@@ -121,5 +121,75 @@
     "title": "SI Scholarship Pioneering Women in STEM",
     "fetched_at": "2026-11-18",
     "reverified_at": "2026-11-18"
+  },
+  {
+    "slug": "stipendium-hungaricum",
+    "source_url": "https://stipendiumhungaricum.hu/",
+    "title": "Stipendium Hungaricum Scholarship Programme (Hungary)",
+    "fetched_at": "2026-12-18",
+    "reverified_at": "2026-12-18"
+  },
+  {
+    "slug": "swiss-excellence",
+    "source_url": "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships",
+    "title": "Swiss Government Excellence Scholarships",
+    "fetched_at": "2026-12-18",
+    "reverified_at": "2026-12-18"
+  },
+  {
+    "slug": "nl-scholarship",
+    "source_url": "https://www.studyinnl.org/finances/holland-scholarship",
+    "title": "NL Scholarship (Netherlands)",
+    "fetched_at": "2026-12-18",
+    "reverified_at": "2026-12-18"
+  },
+  {
+    "slug": "humphrey",
+    "source_url": "https://www.humphreyfellowship.org/",
+    "title": "Hubert H. Humphrey Fellowship Program (USA)",
+    "fetched_at": "2026-12-18",
+    "reverified_at": "2026-12-18"
+  },
+  {
+    "slug": "adb-japan",
+    "source_url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+    "title": "ADB-Japan Scholarship Program",
+    "fetched_at": "2026-12-18",
+    "reverified_at": "2026-12-18"
+  },
+  {
+    "slug": "world-bank-scholarships",
+    "source_url": "https://www.worldbank.org/en/programs/scholarships",
+    "title": "World Bank Scholarships Program",
+    "fetched_at": "2026-12-18",
+    "reverified_at": "2026-12-18"
+  },
+  {
+    "slug": "malaysia-mis",
+    "source_url": "https://biasiswa.mohe.gov.my/INTER/",
+    "title": "Malaysia International Scholarship (MIS)",
+    "fetched_at": "2026-12-18",
+    "reverified_at": "2026-12-18"
+  },
+  {
+    "slug": "jasso",
+    "source_url": "https://www.studyinjapan.go.jp/en/planning/scholarships/jasso-scholarships/",
+    "title": "JASSO Scholarships (Japan)",
+    "fetched_at": "2026-12-18",
+    "reverified_at": "2026-12-18"
+  },
+  {
+    "slug": "deutschlandstipendium",
+    "source_url": "https://www.deutschlandstipendium.de/deutschlandstipendium/en/home/home_node.html",
+    "title": "Deutschlandstipendium (Germany)",
+    "fetched_at": "2026-12-18",
+    "reverified_at": "2026-12-18"
+  },
+  {
+    "slug": "amgen-scholars",
+    "source_url": "https://amgenscholars.com/",
+    "title": "Amgen Scholars Program",
+    "fetched_at": "2026-12-18",
+    "reverified_at": "2026-12-18"
   }
 ]

@@ -1,9 +1,33 @@
 {
   "schema_version": 1,
-  "corpus_version": "13cf2b2bdaf70059",
-  "document_count": 19,
-  "total_chars": 174447,
+  "corpus_version": "4be19daa360d5794",
+  "document_count": 29,
+  "total_chars": 219918,
   "documents": [
+    {
+      "slug": "adb-japan",
+      "title": "ADB-Japan Scholarship Program",
+      "source_url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+      "document_type": "web_page",
+      "text_path": "data/raw/adb-japan.txt",
+      "chars": 6159,
+      "sha256": "d98af5a6677f65da63d19b0754aa31d76b720b8561db1649f3262d6c4bc102bd",
+      "fetched_at": "2026-12-18T14:21:50.389642+00:00",
+      "fetch_method": "http",
+      "http_status": 200
+    },
+    {
+      "slug": "amgen-scholars",
+      "title": "Amgen Scholars Program",
+      "source_url": "https://amgenscholars.com/",
+      "document_type": "web_page",
+      "text_path": "data/raw/amgen-scholars.txt",
+      "chars": 2099,
+      "sha256": "c66d6843baa6a3c781d34c31c1c7461c1844a849e6d0e975e518b20b1b7b4bd5",
+      "fetched_at": "2026-12-18T14:22:04.050895+00:00",
+      "fetch_method": "http",
+      "http_status": 200
+    },
     {
       "slug": "chevening",
       "title": "Chevening Scholarship (UK)",
@@ -39,6 +63,18 @@
       "fetched_at": "2026-11-17T17:29:42.936307+00:00",
       "fetch_method": "browser-text-fetch",
       "http_status": null
+    },
+    {
+      "slug": "deutschlandstipendium",
+      "title": "Deutschlandstipendium (Germany)",
+      "source_url": "https://www.deutschlandstipendium.de/deutschlandstipendium/en/home/home_node.html",
+      "document_type": "web_page",
+      "text_path": "data/raw/deutschlandstipendium.txt",
+      "chars": 7785,
+      "sha256": "3852b4b49a7e84517847e43cd71234f85aa851a847bc663be9fee4fdd550ae13",
+      "fetched_at": "2026-12-18T14:21:53.990871+00:00",
+      "fetch_method": "http",
+      "http_status": 200
     },
     {
       "slug": "eiffel",
@@ -113,6 +149,30 @@
       "http_status": 200
     },
     {
+      "slug": "humphrey",
+      "title": "Hubert H. Humphrey Fellowship Program (USA)",
+      "source_url": "https://www.humphreyfellowship.org/",
+      "document_type": "web_page",
+      "text_path": "data/raw/humphrey.txt",
+      "chars": 4391,
+      "sha256": "54432a7f2a95cfd1c37776240b24b0747791c05e585309e90d7075ffd6b36680",
+      "fetched_at": "2026-12-18T14:21:49.523962+00:00",
+      "fetch_method": "http",
+      "http_status": 200
+    },
+    {
+      "slug": "jasso",
+      "title": "JASSO Scholarships (Japan)",
+      "source_url": "https://www.studyinjapan.go.jp/en/planning/scholarships/jasso-scholarships/",
+      "document_type": "web_page",
+      "text_path": "data/raw/jasso.txt",
+      "chars": 8256,
+      "sha256": "b44d5c24be2233ff90556867af5105cd47844588ffb99c9e44ea26c639b9cf86",
+      "fetched_at": "2026-12-18T14:21:52.760732+00:00",
+      "fetch_method": "http",
+      "http_status": 200
+    },
+    {
       "slug": "knight-hennessy",
       "title": "Knight-Hennessy Scholars — Funding (Stanford)",
       "source_url": "https://knight-hennessy.stanford.edu/program-overview/funding",
@@ -122,6 +182,18 @@
       "sha256": "54972c8c7d8680881a4d2c76f9edb5a0ea16ebb3aeae4a7323bc888759c936f3",
       "fetched_at": "2026-11-18T07:18:00+08:00",
       "fetch_method": "browser-text-fetch",
+      "http_status": 200
+    },
+    {
+      "slug": "malaysia-mis",
+      "title": "Malaysia International Scholarship (MIS)",
+      "source_url": "https://biasiswa.mohe.gov.my/INTER/",
+      "document_type": "web_page",
+      "text_path": "data/raw/malaysia-mis.txt",
+      "chars": 1095,
+      "sha256": "37eee4b844bf0e28206fee52223fe839572ea6a16c33a84e152b9a69790ef4ce",
+      "fetched_at": "2026-12-18T14:21:51.785740+00:00",
+      "fetch_method": "http",
       "http_status": 200
     },
     {
@@ -157,6 +229,18 @@
       "chars": 8564,
       "sha256": "02e95077c3b19cada5a482114d0bcfaa15da5a73d995ea7c40e83892c839609e",
       "fetched_at": "2026-11-17T17:30:02.082274+00:00",
+      "fetch_method": "http",
+      "http_status": 200
+    },
+    {
+      "slug": "nl-scholarship",
+      "title": "NL Scholarship (Netherlands)",
+      "source_url": "https://www.studyinnl.org/finances/holland-scholarship",
+      "document_type": "web_page",
+      "text_path": "data/raw/nl-scholarship.txt",
+      "chars": 4316,
+      "sha256": "b47529ceaa6cdf4ab318617394b5b90910cf6e2ca055d5fe7cf4d577532117e8",
+      "fetched_at": "2026-12-18T14:21:48.088423+00:00",
       "fetch_method": "http",
       "http_status": 200
     },
@@ -209,6 +293,18 @@
       "http_status": null
     },
     {
+      "slug": "stipendium-hungaricum",
+      "title": "Stipendium Hungaricum Scholarship Programme (Hungary)",
+      "source_url": "https://stipendiumhungaricum.hu/",
+      "document_type": "web_page",
+      "text_path": "data/raw/stipendium-hungaricum.txt",
+      "chars": 3616,
+      "sha256": "7ec4a9a02844dbb9d3ac5c63d268c191d114645f25ceb713fcb00bc85d65a9cb",
+      "fetched_at": "2026-12-18T14:21:45.452972+00:00",
+      "fetch_method": "http",
+      "http_status": 200
+    },
+    {
       "slug": "sweden-si",
       "title": "SI Scholarship for Global Professionals (Sweden)",
       "source_url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
@@ -221,6 +317,18 @@
       "http_status": 200
     },
     {
+      "slug": "swiss-excellence",
+      "title": "Swiss Government Excellence Scholarships",
+      "source_url": "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships",
+      "document_type": "web_page",
+      "text_path": "data/raw/swiss-excellence.txt",
+      "chars": 4523,
+      "sha256": "4920c3a37c9b97ef36689cb4fc0c2a7565dd068641dc7eb098de33e23d89a981",
+      "fetched_at": "2026-12-18T14:21:46.758458+00:00",
+      "fetch_method": "http",
+      "http_status": 200
+    },
+    {
       "slug": "vanier",
       "title": "Vanier Canada Graduate Scholarships",
       "source_url": "https://vanier.gc.ca/en/home-accueil.html",
@@ -229,6 +337,18 @@
       "chars": 1468,
       "sha256": "a93e8e718072afd7b777b8e377cb3e2f475bbec751ba4726d1f80318cbb59bf6",
       "fetched_at": "2026-11-17T17:29:57.413276+00:00",
+      "fetch_method": "http",
+      "http_status": 200
+    },
+    {
+      "slug": "world-bank-scholarships",
+      "title": "World Bank Scholarships Program",
+      "source_url": "https://www.worldbank.org/en/programs/scholarships",
+      "document_type": "web_page",
+      "text_path": "data/raw/world-bank-scholarships.txt",
+      "chars": 3231,
+      "sha256": "6b260de489de614114184eb8fac4461cb5639424c6f0782577fbf4abec657720",
+      "fetched_at": "2026-12-18T14:21:51.167054+00:00",
       "fetch_method": "http",
       "http_status": 200
     }
