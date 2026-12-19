@@ -67,6 +67,28 @@ BATCH1_DOCS = {
     "amgen-scholars": ("https://amgenscholars.com/", 2),
 }
 
+
+# Scale-up corpus growth batch 2 (19 Dec 2026): 29 -> 39 documents,
+# 131 -> 159 chunks. Ten new official programme pages, each fetched
+# live over HTTP 200 from the programme's own or government site.
+# Candidates that returned 403/404/412/429/503, timed out, hit proxy
+# errors, extracted to the wrong page section, or stated the
+# programme had paused were left out; see
+# benchmarks/results/corpus_growth_batch2.md.
+BATCH2_DOCS = {
+    # slug: (source_url, expected chunks at 512 tokens)
+    "taiwan-scholarship": ("https://english.moe.gov.tw/cp-24-16833-23C09-1.html", 2),
+    "mandela-rhodes": ("https://www.mandelarhodes.org/scholarship/", 1),
+    "inlaks": ("https://inlaksfoundation.org/scholarships/", 4),
+    "greece-iky": ("https://www.iky.gr/en/scholarships", 2),
+    "latvia-state": ("https://www.viaa.gov.lv/en/latvian-state-scholarships", 1),
+    "mccall-macbain": ("https://mccallmacbainscholars.org/", 2),
+    "mastercard-foundation": ("https://mastercardfdn.org/all/scholars/", 8),
+    "gilman": ("https://www.gilmanscholarship.org/", 2),
+    "schulich-leader": ("https://www.schulichleaders.com/", 4),
+    "portugal-fct": ("https://www.fct.pt/en/financiamento/programas-de-financiamento/bolsas/", 2),
+}
+
 # Same patterns as the pre-commit secret scan. Only counts are ever
 # reported — a match must never be printed or stored.
 SECRET_PATTERNS = [
@@ -101,15 +123,15 @@ def test_corpus_size_as_claimed():
     by_doc: dict[str, int] = {}
     for c in chunks:
         by_doc[c["doc"]] = by_doc.get(c["doc"], 0) + 1
-    assert len(by_doc) == 29
-    assert len(chunks) == 131
-    for slug, expected in {**OLD_DOC_CHUNKS, **{s: n for s, (_, n) in NEW_DOCS.items()}, **{s: n for s, (_, n) in BATCH1_DOCS.items()}}.items():
+    assert len(by_doc) == 39
+    assert len(chunks) == 159
+    for slug, expected in {**OLD_DOC_CHUNKS, **{s: n for s, (_, n) in NEW_DOCS.items()}, **{s: n for s, (_, n) in BATCH1_DOCS.items()}, **{s: n for s, (_, n) in BATCH2_DOCS.items()}}.items():
         assert by_doc[slug] == expected, (slug, by_doc.get(slug))
 
 
 def test_new_sources_recorded_with_url_and_fetch_date():
     sources = {s["slug"]: s for s in load_sources()}
-    assert len(sources) == 29
+    assert len(sources) == 39
     for slug, (url, _n) in NEW_DOCS.items():
         assert sources[slug]["source_url"] == url, slug
         assert sources[slug]["fetched_at"] == "2026-11-18", slug
@@ -117,11 +139,15 @@ def test_new_sources_recorded_with_url_and_fetch_date():
         assert sources[slug]["source_url"] == url, slug
         assert sources[slug]["fetched_at"] == "2026-12-18", slug
         assert sources[slug]["reverified_at"] == "2026-12-18", slug
+    for slug, (url, _n) in BATCH2_DOCS.items():
+        assert sources[slug]["source_url"] == url, slug
+        assert sources[slug]["fetched_at"] == "2026-12-19", slug
+        assert sources[slug]["reverified_at"] == "2026-12-19", slug
 
 
 def test_no_raw_html_in_corpus():
     assert list(RAW_DIR.glob("*.html")) == []
-    for slug in {**NEW_DOCS, **BATCH1_DOCS}:
+    for slug in {**NEW_DOCS, **BATCH1_DOCS, **BATCH2_DOCS}:
         assert (RAW_DIR / f"{slug}.txt").is_file()
         assert (RAW_DIR / f"{slug}.json").is_file()
 
@@ -129,10 +155,10 @@ def test_no_raw_html_in_corpus():
 def test_no_secret_pattern_in_new_text_files():
     """Grep-count scan only: 0 matches required, values never printed."""
     counts = {}
-    for slug in {**NEW_DOCS, **BATCH1_DOCS}:
+    for slug in {**NEW_DOCS, **BATCH1_DOCS, **BATCH2_DOCS}:
         text = (RAW_DIR / f"{slug}.txt").read_text()
         counts[slug] = sum(len(p.findall(text)) for p in SECRET_PATTERNS)
-    assert counts == {slug: 0 for slug in {**NEW_DOCS, **BATCH1_DOCS}}, counts
+    assert counts == {slug: 0 for slug in {**NEW_DOCS, **BATCH1_DOCS, **BATCH2_DOCS}}, counts
 
 
 # --- new documents are retrievable ----------------------------------------

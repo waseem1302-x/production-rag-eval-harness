@@ -11,8 +11,8 @@ def test_health():
     assert resp.status_code == 200
     body = resp.json()
     assert body["status"] == "ok"
-    assert body["docs"] == 29  # 19 + corpus growth batch 1 (10 documents, 18 Dec 2026)
-    assert body["chunks"] == 131  # measured by scripts.build_index at 512 tokens
+    assert body["docs"] == 39  # 29 + corpus growth batch 2 (10 documents, 19 Dec 2026)
+    assert body["chunks"] == 159  # measured by scripts.build_index at 512 tokens
 
 
 def test_ask_returns_citations():

@@ -117,6 +117,21 @@ DOC_ALIASES = {
     "jasso": "jasso",
     "deutschlandstipendium": "deutschlandstipendium",
     "amgen": "amgen-scholars",
+    # Corpus growth batch 2 (19 Dec 2026): aliases for the 10 new
+    # documents. "mandela" names the Mandela Rhodes page; "rhodes"
+    # alone still names the Rhodes FAQ page, and a question naming
+    # both keeps both as candidates. "fct" names the Portugal FCT
+    # studentships page.
+    "taiwan": "taiwan-scholarship",
+    "mandela": "mandela-rhodes",
+    "inlaks": "inlaks",
+    "iky": "greece-iky", "greece": "greece-iky",
+    "latvia": "latvia-state", "latvian": "latvia-state",
+    "mccall": "mccall-macbain", "macbain": "mccall-macbain",
+    "mastercard": "mastercard-foundation",
+    "gilman": "gilman",
+    "schulich": "schulich-leader",
+    "portugal": "portugal-fct", "fct": "portugal-fct",
 }
 
 
