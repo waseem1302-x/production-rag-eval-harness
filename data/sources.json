@@ -191,5 +191,75 @@
     "title": "Amgen Scholars Program",
     "fetched_at": "2026-12-18",
     "reverified_at": "2026-12-18"
+  },
+  {
+    "slug": "taiwan-scholarship",
+    "source_url": "https://english.moe.gov.tw/cp-24-16833-23C09-1.html",
+    "title": "Taiwan Scholarship Program (MOE, Taiwan)",
+    "fetched_at": "2026-12-19",
+    "reverified_at": "2026-12-19"
+  },
+  {
+    "slug": "mandela-rhodes",
+    "source_url": "https://www.mandelarhodes.org/scholarship/",
+    "title": "Mandela Rhodes Scholarship (South Africa)",
+    "fetched_at": "2026-12-19",
+    "reverified_at": "2026-12-19"
+  },
+  {
+    "slug": "inlaks",
+    "source_url": "https://inlaksfoundation.org/scholarships/",
+    "title": "Inlaks Scholarship (India)",
+    "fetched_at": "2026-12-19",
+    "reverified_at": "2026-12-19"
+  },
+  {
+    "slug": "greece-iky",
+    "source_url": "https://www.iky.gr/en/scholarships",
+    "title": "State Scholarships Foundation IKY (Greece)",
+    "fetched_at": "2026-12-19",
+    "reverified_at": "2026-12-19"
+  },
+  {
+    "slug": "latvia-state",
+    "source_url": "https://www.viaa.gov.lv/en/latvian-state-scholarships",
+    "title": "Latvian State Scholarships",
+    "fetched_at": "2026-12-19",
+    "reverified_at": "2026-12-19"
+  },
+  {
+    "slug": "mccall-macbain",
+    "source_url": "https://mccallmacbainscholars.org/",
+    "title": "McCall MacBain Scholarships (McGill, Canada)",
+    "fetched_at": "2026-12-19",
+    "reverified_at": "2026-12-19"
+  },
+  {
+    "slug": "mastercard-foundation",
+    "source_url": "https://mastercardfdn.org/all/scholars/",
+    "title": "Mastercard Foundation Scholars Program",
+    "fetched_at": "2026-12-19",
+    "reverified_at": "2026-12-19"
+  },
+  {
+    "slug": "gilman",
+    "source_url": "https://www.gilmanscholarship.org/",
+    "title": "Benjamin A. Gilman International Scholarship Program (USA)",
+    "fetched_at": "2026-12-19",
+    "reverified_at": "2026-12-19"
+  },
+  {
+    "slug": "schulich-leader",
+    "source_url": "https://www.schulichleaders.com/",
+    "title": "Schulich Leader Scholarships (Canada)",
+    "fetched_at": "2026-12-19",
+    "reverified_at": "2026-12-19"
+  },
+  {
+    "slug": "portugal-fct",
+    "source_url": "https://www.fct.pt/en/financiamento/programas-de-financiamento/bolsas/",
+    "title": "FCT Studentships (Portugal)",
+    "fetched_at": "2026-12-19",
+    "reverified_at": "2026-12-19"
   }
 ]

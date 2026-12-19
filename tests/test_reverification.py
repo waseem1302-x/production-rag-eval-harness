@@ -45,17 +45,19 @@ def _chunks():
 def test_every_source_records_a_reverification_date():
     """Step 7: each of the original 19 sources carries the
     2026-11-18 reverified_at, and the machine-readable record
-    covers those 19 pages, all live. Batch 1 documents (18 Dec
-    2026) carry their own fetch date as reverified_at."""
+    covers those 19 pages, all live. Batch 1 (18 Dec 2026) and
+    batch 2 (19 Dec 2026) documents carry their own fetch date
+    as reverified_at."""
     sources = load_sources()
-    assert len(sources) == 29
+    assert len(sources) == 39
     for s in sources:
-        expected = "2026-12-18" if s.get("fetched_at") == "2026-12-18" else "2026-11-18"
+        expected = s.get("fetched_at") or "2026-11-18"
         assert s["reverified_at"] == expected, s["slug"]
     record = json.loads(REVERIFICATION.read_text())
     assert record["reverified_at"] == "2026-11-18"
     by_slug = {p["slug"]: p for p in record["pages"]}
-    assert set(by_slug) == {s["slug"] for s in sources if s.get("fetched_at") != "2026-12-18"}
+    assert set(by_slug) == {s["slug"] for s in sources
+                            if not s.get("fetched_at", "").startswith("2026-12")}
     assert all(p["status"] == "live" for p in record["pages"])
     # 18 unchanged; the only change is Eiffel's sidebar teaser.
     changed = [p["slug"] for p in record["pages"] if p["content"] != "unchanged"]

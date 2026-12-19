@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "corpus_version": "4be19daa360d5794",
-  "document_count": 29,
-  "total_chars": 219918,
+  "corpus_version": "01a4fcea89935188",
+  "document_count": 39,
+  "total_chars": 265501,
   "documents": [
     {
       "slug": "adb-japan",
@@ -137,6 +137,30 @@
       "http_status": 200
     },
     {
+      "slug": "gilman",
+      "title": "Benjamin A. Gilman International Scholarship Program (USA)",
+      "source_url": "https://www.gilmanscholarship.org/",
+      "document_type": "web_page",
+      "text_path": "data/raw/gilman.txt",
+      "chars": 2086,
+      "sha256": "507ca4092a89178a56fdd055c806384a8b75a391c90ee5a03034bdf4f9b61b5c",
+      "fetched_at": "2026-12-19T15:16:10.048489+00:00",
+      "fetch_method": "http",
+      "http_status": 200
+    },
+    {
+      "slug": "greece-iky",
+      "title": "State Scholarships Foundation IKY (Greece)",
+      "source_url": "https://www.iky.gr/en/scholarships",
+      "document_type": "web_page",
+      "text_path": "data/raw/greece-iky.txt",
+      "chars": 3180,
+      "sha256": "e088be302bb2f60f45c52804081932ca7cd0198c7f31a2d64a4abb7344b819ed",
+      "fetched_at": "2026-12-19T15:16:00.534464+00:00",
+      "fetch_method": "http",
+      "http_status": 200
+    },
+    {
       "slug": "hkpfs",
       "title": "Hong Kong PhD Fellowship Scheme",
       "source_url": "https://cerg1.ugc.edu.hk/hkpfs/index.html",
@@ -157,6 +181,18 @@
       "chars": 4391,
       "sha256": "54432a7f2a95cfd1c37776240b24b0747791c05e585309e90d7075ffd6b36680",
       "fetched_at": "2026-12-18T14:21:49.523962+00:00",
+      "fetch_method": "http",
+      "http_status": 200
+    },
+    {
+      "slug": "inlaks",
+      "title": "Inlaks Scholarship (India)",
+      "source_url": "https://inlaksfoundation.org/scholarships/",
+      "document_type": "web_page",
+      "text_path": "data/raw/inlaks.txt",
+      "chars": 7686,
+      "sha256": "973ea8c8ee9a3d5b35d71f534336194eff957165eee60481d2e3f252f2231631",
+      "fetched_at": "2026-12-19T15:15:59.442247+00:00",
       "fetch_method": "http",
       "http_status": 200
     },
@@ -185,6 +221,18 @@
       "http_status": 200
     },
     {
+      "slug": "latvia-state",
+      "title": "Latvian State Scholarships",
+      "source_url": "https://www.viaa.gov.lv/en/latvian-state-scholarships",
+      "document_type": "web_page",
+      "text_path": "data/raw/latvia-state.txt",
+      "chars": 1824,
+      "sha256": "fd492b9f6dae99f25f16f71c0b7cec3a7fefb8664197605afdd01509d75cb5e0",
+      "fetched_at": "2026-12-19T15:16:06.210964+00:00",
+      "fetch_method": "http",
+      "http_status": 200
+    },
+    {
       "slug": "malaysia-mis",
       "title": "Malaysia International Scholarship (MIS)",
       "source_url": "https://biasiswa.mohe.gov.my/INTER/",
@@ -209,6 +257,18 @@
       "http_status": 200
     },
     {
+      "slug": "mandela-rhodes",
+      "title": "Mandela Rhodes Scholarship (South Africa)",
+      "source_url": "https://www.mandelarhodes.org/scholarship/",
+      "document_type": "web_page",
+      "text_path": "data/raw/mandela-rhodes.txt",
+      "chars": 1689,
+      "sha256": "2557a2e8e9e4eaaa5c339d6a88618620f76960165c12c5326ace4914cd518709",
+      "fetched_at": "2026-12-19T15:15:58.471553+00:00",
+      "fetch_method": "http",
+      "http_status": 200
+    },
+    {
       "slug": "marshall",
       "title": "Marshall Scholarship",
       "source_url": "https://marshallscholarship.org/about/",
@@ -219,6 +279,30 @@
       "fetched_at": "2026-11-18T07:18:00+08:00",
       "fetch_method": "browser-text-fetch",
       "http_status": null
+    },
+    {
+      "slug": "mastercard-foundation",
+      "title": "Mastercard Foundation Scholars Program",
+      "source_url": "https://mastercardfdn.org/all/scholars/",
+      "document_type": "web_page",
+      "text_path": "data/raw/mastercard-foundation.txt",
+      "chars": 14599,
+      "sha256": "c7bb0f03026bf82522343f52ef4b3589eeab0deba3e14cc0e9fdd9357fed772f",
+      "fetched_at": "2026-12-19T15:16:08.938711+00:00",
+      "fetch_method": "http",
+      "http_status": 200
+    },
+    {
+      "slug": "mccall-macbain",
+      "title": "McCall MacBain Scholarships (McGill, Canada)",
+      "source_url": "https://mccallmacbainscholars.org/",
+      "document_type": "web_page",
+      "text_path": "data/raw/mccall-macbain.txt",
+      "chars": 2474,
+      "sha256": "1907f33fdce448f307097422181a8fc3afc09c7ef0adb9792b68a987c9ea40d9",
+      "fetched_at": "2026-12-19T15:16:07.467922+00:00",
+      "fetch_method": "http",
+      "http_status": 200
     },
     {
       "slug": "mext",
@@ -245,6 +329,18 @@
       "http_status": 200
     },
     {
+      "slug": "portugal-fct",
+      "title": "FCT Studentships (Portugal)",
+      "source_url": "https://www.fct.pt/en/financiamento/programas-de-financiamento/bolsas/",
+      "document_type": "web_page",
+      "text_path": "data/raw/portugal-fct.txt",
+      "chars": 2488,
+      "sha256": "3806d24903f8170fa57baa68e46abda9cc68b2379356e9bdb162fa1597b6eb00",
+      "fetched_at": "2026-12-19T15:16:12.802104+00:00",
+      "fetch_method": "http",
+      "http_status": 200
+    },
+    {
       "slug": "rhodes",
       "title": "Rhodes Scholarship (FAQs)",
       "source_url": "https://www.rhodeshouse.ox.ac.uk/scholarships/faqs/",
@@ -267,6 +363,18 @@
       "fetched_at": "2026-11-18T07:18:00+08:00",
       "fetch_method": "browser-text-fetch",
       "http_status": null
+    },
+    {
+      "slug": "schulich-leader",
+      "title": "Schulich Leader Scholarships (Canada)",
+      "source_url": "https://www.schulichleaders.com/",
+      "document_type": "web_page",
+      "text_path": "data/raw/schulich-leader.txt",
+      "chars": 6912,
+      "sha256": "f5652ed497f45430dbfdf9ed897a4f8d4af230c4a576a6c7214826e21846ff83",
+      "fetched_at": "2026-12-19T15:16:10.754064+00:00",
+      "fetch_method": "http",
+      "http_status": 200
     },
     {
       "slug": "schwarzman",
@@ -325,6 +433,18 @@
       "chars": 4523,
       "sha256": "4920c3a37c9b97ef36689cb4fc0c2a7565dd068641dc7eb098de33e23d89a981",
       "fetched_at": "2026-12-18T14:21:46.758458+00:00",
+      "fetch_method": "http",
+      "http_status": 200
+    },
+    {
+      "slug": "taiwan-scholarship",
+      "title": "Taiwan Scholarship Program (MOE, Taiwan)",
+      "source_url": "https://english.moe.gov.tw/cp-24-16833-23C09-1.html",
+      "document_type": "web_page",
+      "text_path": "data/raw/taiwan-scholarship.txt",
+      "chars": 2645,
+      "sha256": "bded1e9695a73e8acbf059e79a527bf2415cc409e9820a0baadb66958c57ca1c",
+      "fetched_at": "2026-12-19T15:15:46.934654+00:00",
       "fetch_method": "http",
       "http_status": 200
     },
