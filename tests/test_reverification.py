@@ -49,7 +49,7 @@ def test_every_source_records_a_reverification_date():
     batch 2 (19 Dec 2026) documents carry their own fetch date
     as reverified_at."""
     sources = load_sources()
-    assert len(sources) == 39
+    assert len(sources) == 49
     for s in sources:
         expected = s.get("fetched_at") or "2026-11-18"
         assert s["reverified_at"] == expected, s["slug"]

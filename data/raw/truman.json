@@ -1,0 +1,10 @@
+{
+  "slug": "truman",
+  "source_url": "https://www.truman.gov/",
+  "title": "Harry S. Truman Scholarship (USA)",
+  "fetched_at": "2026-12-20T14:24:47.659459+00:00",
+  "reverified_at": "2026-12-20",
+  "http_status": 200,
+  "fetch_method": "http",
+  "chars": 1512
+}

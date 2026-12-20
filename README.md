@@ -8,7 +8,7 @@
 [![FAISS](https://img.shields.io/badge/FAISS-1.16.0-orange.svg)](https://github.com/facebookresearch/faiss)
 [![pytest](https://img.shields.io/badge/pytest-9.2.0-brightgreen.svg)](https://docs.pytest.org/)
 
-A RAG system over 39 official scholarship pages. It answers only from the fetched corpus, cites the exact chunks it used, checks eligibility before answering when a profile is given, and says "Not found in the corpus" when the evidence is weak.
+A RAG system over 49 official scholarship pages. It answers only from the fetched corpus, cites the exact chunks it used, checks eligibility before answering when a profile is given, and says "Not found in the corpus" when the evidence is weak.
 
 ## At a glance
 
@@ -39,7 +39,7 @@ Final state after the Phase 2 improvement (bullet-list splitting + IDF sentence 
 
 | Metric | Value |
 |---|---|
-| Corpus | 39 documents, 159 chunks (batch 2, 19 Dec 2026; metrics below re-measured on it) |
+| Corpus | 49 documents, 192 chunks (batch 3, 20 Dec 2026; metrics below re-measured on it) |
 | Golden questions | 68 (32 factual + 29 eligibility + 7 out-of-corpus) |
 | recall@3 / recall@5 | 1.0 / 1.0 |
 | Answer-only relevance | 1.0 (61/61) |
@@ -79,7 +79,7 @@ What was not used, and why:
 
 ## Corpus
 
-39 public official scholarship pages, one page per scholarship. The first 19 were fetched 18 Nov 2026; batch 1 added 10 more on 18 Dec 2026 (rows 20 to 29 below) and batch 2 added 10 more on 19 Dec 2026 (rows 30 to 39). See `data/sources.json` and `data/raw/*.json` for the exact URL, fetch method, HTTP status, and fetch date of every document. Raw text is saved verbatim and never edited after fetching. No raw HTML is stored (`data/raw/*.html` is gitignored and was removed from history); only extracted `.txt` and metadata `.json`.
+49 public official scholarship pages, one page per scholarship. The first 19 were fetched 18 Nov 2026; batch 1 added 10 more on 18 Dec 2026 (rows 20 to 29 below), batch 2 added 10 more on 19 Dec 2026 (rows 30 to 39) and batch 3 added 10 more on 20 Dec 2026 (rows 40 to 49). See `data/sources.json` and `data/raw/*.json` for the exact URL, fetch method, HTTP status, and fetch date of every document. Raw text is saved verbatim and never edited after fetching. No raw HTML is stored (`data/raw/*.html` is gitignored and was removed from history); only extracted `.txt` and metadata `.json`.
 
 | # | Scholarship | Source |
 |---|---|---|
@@ -122,8 +122,18 @@ What was not used, and why:
 | 37 | Benjamin A. Gilman International Scholarship Program | https://www.gilmanscholarship.org/ |
 | 38 | Schulich Leader Scholarships | https://www.schulichleaders.com/ |
 | 39 | FCT Studentships (Portugal) | https://www.fct.pt/en/financiamento/programas-de-financiamento/bolsas/ |
+| 40 | Canada Graduate Research Scholarship, Master's (CGRS M) | https://www.nserc-crsng.gc.ca/students-etudiants/pg-cs/cgsm-bescm_eng.asp |
+| 41 | Thomas R. Pickering Foreign Affairs Graduate Fellowship (USA) | https://pickeringfellowship.org/ |
+| 42 | Islamic Development Bank Scholarship Programs | https://www.isdb.org/scholarships |
+| 43 | Heinrich Boll Foundation Scholarships (Germany) | https://www.boell.de/en/foundation/scholarships |
+| 44 | Funding Your Studies in Finland (Study in Finland) | https://www.studyinfinland.fi/scholarships |
+| 45 | Beit Trust Postgraduate Scholarships | https://beittrust.org.uk/scholarships/ |
+| 46 | Ibrahim Leadership Fellowships (Mo Ibrahim Foundation) | https://mo.ibrahim.foundation/fellowships |
+| 47 | Barry Goldwater Scholarship (USA) | https://goldwaterscholarship.gov/ |
+| 48 | Harry S. Truman Scholarship (USA) | https://www.truman.gov/ |
+| 49 | Critical Language Scholarship Program (USA) | https://clscholarship.org/ |
 
-Chunk counts at 512 tokens, measured by `scripts.build_index`: chevening 1, sweden-si 12, fulbright 3, daad 1, erasmus-mundus 2, eiffel 3, vanier 1, manaaki 1, hkpfs 2, mext 5, gates-cambridge 2, rhodes 29, knight-hennessy 2, schwarzman 12, commonwealth-shared 12, rtp 4, marshall 2, erasmus-mundus-org 1, si-pioneering-women 6, stipendium-hungaricum 2, swiss-excellence 3, nl-scholarship 3, humphrey 3, adb-japan 4, world-bank-scholarships 2, malaysia-mis 1, jasso 5, deutschlandstipendium 5, amgen-scholars 2, taiwan-scholarship 2, mandela-rhodes 1, inlaks 4, greece-iky 2, latvia-state 1, mccall-macbain 2, mastercard-foundation 8, gilman 2, schulich-leader 4, portugal-fct 2. Total: 159 chunks. Rhodes is 29 chunks because its FAQ page is long (50,171 chars of extracted text).
+Chunk counts at 512 tokens, measured by `scripts.build_index`: chevening 1, sweden-si 12, fulbright 3, daad 1, erasmus-mundus 2, eiffel 3, vanier 1, manaaki 1, hkpfs 2, mext 5, gates-cambridge 2, rhodes 29, knight-hennessy 2, schwarzman 12, commonwealth-shared 12, rtp 4, marshall 2, erasmus-mundus-org 1, si-pioneering-women 6, stipendium-hungaricum 2, swiss-excellence 3, nl-scholarship 3, humphrey 3, adb-japan 4, world-bank-scholarships 2, malaysia-mis 1, jasso 5, deutschlandstipendium 5, amgen-scholars 2, taiwan-scholarship 2, mandela-rhodes 1, inlaks 4, greece-iky 2, latvia-state 1, mccall-macbain 2, mastercard-foundation 8, gilman 2, schulich-leader 4, portugal-fct 2, canada-cgrs-masters 12, pickering 3, isdb-scholarships 1, heinrich-boll 2, finland-funding 1, beit-trust 8, mo-ibrahim 2, goldwater 2, truman 1, critical-language 1. Total: 192 chunks. Rhodes is 29 chunks because its FAQ page is long (50,171 chars of extracted text).
 
 Fetch notes:
 
@@ -131,7 +141,7 @@ Fetch notes:
 - The 9 new pages were also saved via a text fetcher from the same official URLs on 2026-11-18, recorded the same way, with the reason per page (thin or JS-rendered pages for Gates Cambridge, Rhodes, Knight-Hennessy, Schwarzman, and Commonwealth Shared; direct fetch timed out for RTP).
 - No Reddit data. No tutorial corpus. No scraped private data.
 
-Corpus manifest (scale-up Step 1): `data/corpus_manifest.json` is the versioned contract for the corpus, rebuilt by `python -m scripts.build_manifest` from `data/sources.json` plus the extracted text under `data/raw/`. Each document records slug, title, source URL, document type, char count, SHA-256 of the extracted text, and fetch metadata. The `corpus_version` is a hash of the sorted per-document hashes, so the same corpus always yields the same version and any content change yields a new one. The builder fails loudly on a duplicate slug, duplicate document content, missing or empty extracted text, or a missing source field. Current corpus: 39 documents, 265,501 chars, corpus version `01a4fcea89935188` (batch 2, measured 19 Dec 2026; the 29-document version was `4be19daa360d5794`). Every later benchmark should name the corpus version it ran on.
+Corpus manifest (scale-up Step 1): `data/corpus_manifest.json` is the versioned contract for the corpus, rebuilt by `python -m scripts.build_manifest` from `data/sources.json` plus the extracted text under `data/raw/`. Each document records slug, title, source URL, document type, char count, SHA-256 of the extracted text, and fetch metadata. The `corpus_version` is a hash of the sorted per-document hashes, so the same corpus always yields the same version and any content change yields a new one. The builder fails loudly on a duplicate slug, duplicate document content, missing or empty extracted text, or a missing source field. Current corpus: 49 documents, 318,892 chars, corpus version `8a0e26369aef1d5b` (batch 3, measured 20 Dec 2026; the 39-document version was `01a4fcea89935188`). Every later benchmark should name the corpus version it ran on.
 
 PDF ingestion (scale-up Step 1, micro 3): a source declared `"document_type": "pdf"` in `data/sources.json` is fetched and extracted per page with pypdf 7.3.1 (pinned in `requirements.txt`, chosen from the measurement in `benchmarks/results/pdf_parser_measurement.md`), saved as exact PDF bytes plus extracted text plus metadata carrying page count, per-page char counts, the PDF SHA-256 and the parser version. Extraction finishes in memory before any file is written, so a corrupt, truncated, encrypted, blank or near-empty (scanned) PDF fails loudly and a failed re-fetch never overwrites a good earlier ingest. The manifest refuses a PDF document unless its metadata reconstructs the stored text and the PDF on disk hashes to the recorded SHA-256. Measured 15 Dec 2026 on the same four official PDFs as the parser measurement (34 pages, SHA-256 verified identical): 94,386 chars, 14,769 words (identical word count to raw extraction, so normalisation loses no content), 0 empty pages, reading-order probes 13/13, 4,756.2 ms median ingestion total on this shared VM (`benchmarks/results/pdf_ingestion.md`). No PDF is in the corpus yet; corpus growth is its own measured step, so the corpus above is unchanged.
 
@@ -142,6 +152,8 @@ Incremental ingestion (scale-up Step 1, micro 5): `python -m scripts.build_index
 Corpus growth batch 1 (18 Dec 2026): 19 to 29 documents, 101 to 131 chunks, corpus version `4be19daa360d5794`. Ten new official programme pages fetched live over HTTP 200; candidates that timed out, returned 403/404/412/429, or stated the programme had closed were left out and are listed in `benchmarks/results/corpus_growth_batch1.md`, no weak source taken for the count. Manifest diff: 10 added, 19 unchanged; 406 pairs compared, 0 near-duplicates, closest legitimate pair still si-pioneering-women vs sweden-si at Jaccard 0.2394. Incremental build embedded only the 30 new chunks and reused 101. The existing 68-question golden set re-ran at recall@3/@5 1.0, answer-only 1.0, faithfulness 1.0, eligibility 1.0, but abstention first dipped to 0.857: the new Swiss Excellence page's "scholarship awards" sentence passed the unknown-subject check on the single shared stem "award" for the Australia Awards question. The check now requires every name stem, abstention is back to 1.0 (7/7), and the dip is recorded in the benchmark file, not hidden. Eligibility rules and golden questions for the new 10 are not authored yet; that is the evaluation growth point, so their verdict stays unknown by design.
 
 Corpus growth batch 2 (19 Dec 2026): 29 to 39 documents, 131 to 159 chunks, corpus version `01a4fcea89935188`. Ten new official programme pages fetched live over HTTP 200; candidates that returned 403/404/412/429/503, timed out, hit proxy errors, extracted too thin or to the wrong section, or stated selection was paused were left out and are listed in `benchmarks/results/corpus_growth_batch2.md`, no weak source taken for the count. Manifest diff: 10 added, 29 unchanged; 741 pairs compared, 0 near-duplicates, closest legitimate pair still si-pioneering-women vs sweden-si at Jaccard 0.2394, closest batch 2 pair inlaks vs si-pioneering-women at 0.0034. Incremental build embedded only the 28 new chunks and reused 131. The existing 68-question golden set re-ran at recall@3/@5 1.0, answer-only 1.0, faithfulness 1.0, eligibility 1.0 and abstention 1.0, with no dip this time: the every-name-stem subject check added in batch 1 held at 39 documents. Doc aliases for the new 10 were added; "mandela" names the Mandela Rhodes page while "rhodes" alone still names the Rhodes FAQ page. Eligibility rules and golden questions for the new 10 are not authored yet; that is the evaluation growth point, so their verdict stays unknown by design.
+
+Corpus growth batch 3 (20 Dec 2026): 39 to 49 documents, 159 to 192 chunks, corpus version `8a0e26369aef1d5b`. Ten new official programme pages fetched live over HTTP 200; candidates that returned 403/404/525, timed out, hit proxy errors, extracted too thin, or were generic listing or portal pages were left out and are listed in `benchmarks/results/corpus_growth_batch3.md`, no weak source taken for the count. Manifest diff: 10 added, 39 unchanged; 1,176 pairs compared, 0 near-duplicates, closest legitimate pair still si-pioneering-women vs sweden-si at Jaccard 0.2394, closest batch 3 pair latvia-state vs isdb-scholarships at 0.0043. Incremental build embedded only the 33 new chunks and reused 159. The existing 68-question golden set re-ran at recall@3/@5 1.0, answer-only 1.0, faithfulness 1.0, eligibility 1.0 and abstention 1.0, before and after the new doc aliases, with no dip. "canada" names the CGRS Master's page while "vanier" alone still names the Vanier page, and "language" is left unmapped as generic, so only "cls" names the Critical Language Scholarship page. Eligibility rules and golden questions for the new 10 are not authored yet; that is the evaluation growth point, so their verdict stays unknown by design.
 
 ## How it works
 
