@@ -132,6 +132,22 @@ DOC_ALIASES = {
     "gilman": "gilman",
     "schulich": "schulich-leader",
     "portugal": "portugal-fct", "fct": "portugal-fct",
+    # Corpus growth batch 3 (20 Dec 2026): aliases for the 10 new
+    # documents. "canada" names the CGRS Master's page; Vanier is
+    # still named by "vanier" alone. "language" is left unmapped:
+    # it is generic across the corpus, "cls" names the Critical
+    # Language Scholarship page.
+    "canada": "canada-cgrs-masters", "cgrs": "canada-cgrs-masters",
+    "pickering": "pickering",
+    "isdb": "isdb-scholarships", "islamic": "isdb-scholarships",
+    "boll": "heinrich-boll", "boell": "heinrich-boll",
+    "heinrich": "heinrich-boll",
+    "finland": "finland-funding", "finnish": "finland-funding",
+    "beit": "beit-trust",
+    "ibrahim": "mo-ibrahim",
+    "goldwater": "goldwater",
+    "truman": "truman",
+    "cls": "critical-language",
 }
 
 

@@ -89,6 +89,27 @@ BATCH2_DOCS = {
     "portugal-fct": ("https://www.fct.pt/en/financiamento/programas-de-financiamento/bolsas/", 2),
 }
 
+
+# Scale-up corpus growth batch 3 (20 Dec 2026): 39 -> 49 documents,
+# 159 -> 192 chunks. Ten new official programme pages, each fetched
+# live over HTTP 200 from the programme's own or government site.
+# Candidates that returned 403/404/525, timed out, hit proxy errors,
+# or extracted too thin or as a generic listing were left out; see
+# benchmarks/results/corpus_growth_batch3.md.
+BATCH3_DOCS = {
+    # slug: (source_url, expected chunks at 512 tokens)
+    "canada-cgrs-masters": ("https://www.nserc-crsng.gc.ca/students-etudiants/pg-cs/cgsm-bescm_eng.asp", 12),
+    "pickering": ("https://pickeringfellowship.org/", 3),
+    "isdb-scholarships": ("https://www.isdb.org/scholarships", 1),
+    "heinrich-boll": ("https://www.boell.de/en/foundation/scholarships", 2),
+    "finland-funding": ("https://www.studyinfinland.fi/scholarships", 1),
+    "beit-trust": ("https://beittrust.org.uk/scholarships/", 8),
+    "mo-ibrahim": ("https://mo.ibrahim.foundation/fellowships", 2),
+    "goldwater": ("https://goldwaterscholarship.gov/", 2),
+    "truman": ("https://www.truman.gov/", 1),
+    "critical-language": ("https://clscholarship.org/", 1),
+}
+
 # Same patterns as the pre-commit secret scan. Only counts are ever
 # reported — a match must never be printed or stored.
 SECRET_PATTERNS = [
@@ -123,15 +144,15 @@ def test_corpus_size_as_claimed():
     by_doc: dict[str, int] = {}
     for c in chunks:
         by_doc[c["doc"]] = by_doc.get(c["doc"], 0) + 1
-    assert len(by_doc) == 39
-    assert len(chunks) == 159
-    for slug, expected in {**OLD_DOC_CHUNKS, **{s: n for s, (_, n) in NEW_DOCS.items()}, **{s: n for s, (_, n) in BATCH1_DOCS.items()}, **{s: n for s, (_, n) in BATCH2_DOCS.items()}}.items():
+    assert len(by_doc) == 49
+    assert len(chunks) == 192
+    for slug, expected in {**OLD_DOC_CHUNKS, **{s: n for s, (_, n) in NEW_DOCS.items()}, **{s: n for s, (_, n) in BATCH1_DOCS.items()}, **{s: n for s, (_, n) in BATCH2_DOCS.items()}, **{s: n for s, (_, n) in BATCH3_DOCS.items()}}.items():
         assert by_doc[slug] == expected, (slug, by_doc.get(slug))
 
 
 def test_new_sources_recorded_with_url_and_fetch_date():
     sources = {s["slug"]: s for s in load_sources()}
-    assert len(sources) == 39
+    assert len(sources) == 49
     for slug, (url, _n) in NEW_DOCS.items():
         assert sources[slug]["source_url"] == url, slug
         assert sources[slug]["fetched_at"] == "2026-11-18", slug
@@ -143,11 +164,15 @@ def test_new_sources_recorded_with_url_and_fetch_date():
         assert sources[slug]["source_url"] == url, slug
         assert sources[slug]["fetched_at"] == "2026-12-19", slug
         assert sources[slug]["reverified_at"] == "2026-12-19", slug
+    for slug, (url, _n) in BATCH3_DOCS.items():
+        assert sources[slug]["source_url"] == url, slug
+        assert sources[slug]["fetched_at"] == "2026-12-20", slug
+        assert sources[slug]["reverified_at"] == "2026-12-20", slug
 
 
 def test_no_raw_html_in_corpus():
     assert list(RAW_DIR.glob("*.html")) == []
-    for slug in {**NEW_DOCS, **BATCH1_DOCS, **BATCH2_DOCS}:
+    for slug in {**NEW_DOCS, **BATCH1_DOCS, **BATCH2_DOCS, **BATCH3_DOCS}:
         assert (RAW_DIR / f"{slug}.txt").is_file()
         assert (RAW_DIR / f"{slug}.json").is_file()
 
@@ -155,10 +180,10 @@ def test_no_raw_html_in_corpus():
 def test_no_secret_pattern_in_new_text_files():
     """Grep-count scan only: 0 matches required, values never printed."""
     counts = {}
-    for slug in {**NEW_DOCS, **BATCH1_DOCS, **BATCH2_DOCS}:
+    for slug in {**NEW_DOCS, **BATCH1_DOCS, **BATCH2_DOCS, **BATCH3_DOCS}:
         text = (RAW_DIR / f"{slug}.txt").read_text()
         counts[slug] = sum(len(p.findall(text)) for p in SECRET_PATTERNS)
-    assert counts == {slug: 0 for slug in {**NEW_DOCS, **BATCH1_DOCS, **BATCH2_DOCS}}, counts
+    assert counts == {slug: 0 for slug in {**NEW_DOCS, **BATCH1_DOCS, **BATCH2_DOCS, **BATCH3_DOCS}}, counts
 
 
 # --- new documents are retrievable ----------------------------------------

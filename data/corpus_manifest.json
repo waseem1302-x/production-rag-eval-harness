@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "corpus_version": "01a4fcea89935188",
-  "document_count": 39,
-  "total_chars": 265501,
+  "corpus_version": "8a0e26369aef1d5b",
+  "document_count": 49,
+  "total_chars": 318892,
   "documents": [
     {
       "slug": "adb-japan",
@@ -29,6 +29,30 @@
       "http_status": 200
     },
     {
+      "slug": "beit-trust",
+      "title": "Beit Trust Postgraduate Scholarships",
+      "source_url": "https://beittrust.org.uk/scholarships/",
+      "document_type": "web_page",
+      "text_path": "data/raw/beit-trust.txt",
+      "chars": 15067,
+      "sha256": "96f0721e0a8e86af2911e130ad6852a929788d4341b3793c82971fdbf52f1c13",
+      "fetched_at": "2026-12-20T14:24:44.832200+00:00",
+      "fetch_method": "http",
+      "http_status": 200
+    },
+    {
+      "slug": "canada-cgrs-masters",
+      "title": "Canada Graduate Research Scholarship - Master's (CGRS M)",
+      "source_url": "https://www.nserc-crsng.gc.ca/students-etudiants/pg-cs/cgsm-bescm_eng.asp",
+      "document_type": "web_page",
+      "text_path": "data/raw/canada-cgrs-masters.txt",
+      "chars": 19537,
+      "sha256": "5b0e24be2e5367c8483a3d2bbffac1ce0bf44b4f6c0c6120424624477cc87195",
+      "fetched_at": "2026-12-20T14:24:38.156523+00:00",
+      "fetch_method": "http",
+      "http_status": 200
+    },
+    {
       "slug": "chevening",
       "title": "Chevening Scholarship (UK)",
       "source_url": "https://www.chevening.org/scholarships/",
@@ -50,6 +74,18 @@
       "sha256": "fd0a379850640276c2a584c46030c0cdbfaf8500f9dd4c0fb095b0404e453416",
       "fetched_at": "2026-11-18T07:18:00+08:00",
       "fetch_method": "browser-text-fetch",
+      "http_status": 200
+    },
+    {
+      "slug": "critical-language",
+      "title": "Critical Language Scholarship Program (USA)",
+      "source_url": "https://clscholarship.org/",
+      "document_type": "web_page",
+      "text_path": "data/raw/critical-language.txt",
+      "chars": 1662,
+      "sha256": "2459cb0bffb6bced6c906655edcd746c1d495ba0ad57d829477dd19816d48dd2",
+      "fetched_at": "2026-12-20T14:24:48.146309+00:00",
+      "fetch_method": "http",
       "http_status": 200
     },
     {
@@ -113,6 +149,18 @@
       "http_status": null
     },
     {
+      "slug": "finland-funding",
+      "title": "Funding Your Studies in Finland (Study in Finland)",
+      "source_url": "https://www.studyinfinland.fi/scholarships",
+      "document_type": "web_page",
+      "text_path": "data/raw/finland-funding.txt",
+      "chars": 1873,
+      "sha256": "b3cae43510204d627f24baa69b2a4982d9a505312d07fb96f85c0445f6216c6c",
+      "fetched_at": "2026-12-20T14:24:43.131087+00:00",
+      "fetch_method": "http",
+      "http_status": 200
+    },
+    {
       "slug": "fulbright",
       "title": "Fulbright Foreign Student Program (USA)",
       "source_url": "https://foreign.fulbrightonline.org/about/foreign-student-program",
@@ -149,6 +197,18 @@
       "http_status": 200
     },
     {
+      "slug": "goldwater",
+      "title": "Barry Goldwater Scholarship (USA)",
+      "source_url": "https://goldwaterscholarship.gov/",
+      "document_type": "web_page",
+      "text_path": "data/raw/goldwater.txt",
+      "chars": 2303,
+      "sha256": "7b2254cff7f2dc85d4cb395a9b4387bced8af5a7813a2618afdb6ebd9ce36903",
+      "fetched_at": "2026-12-20T14:24:46.945440+00:00",
+      "fetch_method": "http",
+      "http_status": 200
+    },
+    {
       "slug": "greece-iky",
       "title": "State Scholarships Foundation IKY (Greece)",
       "source_url": "https://www.iky.gr/en/scholarships",
@@ -157,6 +217,18 @@
       "chars": 3180,
       "sha256": "e088be302bb2f60f45c52804081932ca7cd0198c7f31a2d64a4abb7344b819ed",
       "fetched_at": "2026-12-19T15:16:00.534464+00:00",
+      "fetch_method": "http",
+      "http_status": 200
+    },
+    {
+      "slug": "heinrich-boll",
+      "title": "Heinrich Boll Foundation Scholarships (Germany)",
+      "source_url": "https://www.boell.de/en/foundation/scholarships",
+      "document_type": "web_page",
+      "text_path": "data/raw/heinrich-boll.txt",
+      "chars": 2319,
+      "sha256": "d35a587ced404eeff58a29e133075b95e34172cb190bd1d28876e9b20bfb1c88",
+      "fetched_at": "2026-12-20T14:24:42.165714+00:00",
       "fetch_method": "http",
       "http_status": 200
     },
@@ -193,6 +265,18 @@
       "chars": 7686,
       "sha256": "973ea8c8ee9a3d5b35d71f534336194eff957165eee60481d2e3f252f2231631",
       "fetched_at": "2026-12-19T15:15:59.442247+00:00",
+      "fetch_method": "http",
+      "http_status": 200
+    },
+    {
+      "slug": "isdb-scholarships",
+      "title": "Islamic Development Bank Scholarship Programs",
+      "source_url": "https://www.isdb.org/scholarships",
+      "document_type": "web_page",
+      "text_path": "data/raw/isdb-scholarships.txt",
+      "chars": 1536,
+      "sha256": "31c4f9eaa7831f0145cb3e74847ff77e04771034b4508937e1be552fd59a92f3",
+      "fetched_at": "2026-12-20T14:24:40.808589+00:00",
       "fetch_method": "http",
       "http_status": 200
     },
@@ -317,6 +401,18 @@
       "http_status": 200
     },
     {
+      "slug": "mo-ibrahim",
+      "title": "Ibrahim Leadership Fellowships (Mo Ibrahim Foundation)",
+      "source_url": "https://mo.ibrahim.foundation/fellowships",
+      "document_type": "web_page",
+      "text_path": "data/raw/mo-ibrahim.txt",
+      "chars": 3394,
+      "sha256": "a7ab721b763002947209170242cd03e5da0a451824b34be85854817f8e7f7016",
+      "fetched_at": "2026-12-20T14:24:46.193678+00:00",
+      "fetch_method": "http",
+      "http_status": 200
+    },
+    {
       "slug": "nl-scholarship",
       "title": "NL Scholarship (Netherlands)",
       "source_url": "https://www.studyinnl.org/finances/holland-scholarship",
@@ -325,6 +421,18 @@
       "chars": 4316,
       "sha256": "b47529ceaa6cdf4ab318617394b5b90910cf6e2ca055d5fe7cf4d577532117e8",
       "fetched_at": "2026-12-18T14:21:48.088423+00:00",
+      "fetch_method": "http",
+      "http_status": 200
+    },
+    {
+      "slug": "pickering",
+      "title": "Thomas R. Pickering Foreign Affairs Graduate Fellowship (USA)",
+      "source_url": "https://pickeringfellowship.org/",
+      "document_type": "web_page",
+      "text_path": "data/raw/pickering.txt",
+      "chars": 4188,
+      "sha256": "69a1f866f411cde07d68f1189de9404d06401982691043aae4f2ce76cdd833f7",
+      "fetched_at": "2026-12-20T14:24:40.076393+00:00",
       "fetch_method": "http",
       "http_status": 200
     },
@@ -445,6 +553,18 @@
       "chars": 2645,
       "sha256": "bded1e9695a73e8acbf059e79a527bf2415cc409e9820a0baadb66958c57ca1c",
       "fetched_at": "2026-12-19T15:15:46.934654+00:00",
+      "fetch_method": "http",
+      "http_status": 200
+    },
+    {
+      "slug": "truman",
+      "title": "Harry S. Truman Scholarship (USA)",
+      "source_url": "https://www.truman.gov/",
+      "document_type": "web_page",
+      "text_path": "data/raw/truman.txt",
+      "chars": 1512,
+      "sha256": "6768f6b81b5b4782605c612f2b3ff33e1a71d58b9805589fe3bd2cfabb742844",
+      "fetched_at": "2026-12-20T14:24:47.659459+00:00",
       "fetch_method": "http",
       "http_status": 200
     },

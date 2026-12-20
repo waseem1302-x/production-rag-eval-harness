@@ -261,5 +261,75 @@
     "title": "FCT Studentships (Portugal)",
     "fetched_at": "2026-12-19",
     "reverified_at": "2026-12-19"
+  },
+  {
+    "slug": "canada-cgrs-masters",
+    "source_url": "https://www.nserc-crsng.gc.ca/students-etudiants/pg-cs/cgsm-bescm_eng.asp",
+    "title": "Canada Graduate Research Scholarship - Master's (CGRS M)",
+    "fetched_at": "2026-12-20",
+    "reverified_at": "2026-12-20"
+  },
+  {
+    "slug": "pickering",
+    "source_url": "https://pickeringfellowship.org/",
+    "title": "Thomas R. Pickering Foreign Affairs Graduate Fellowship (USA)",
+    "fetched_at": "2026-12-20",
+    "reverified_at": "2026-12-20"
+  },
+  {
+    "slug": "isdb-scholarships",
+    "source_url": "https://www.isdb.org/scholarships",
+    "title": "Islamic Development Bank Scholarship Programs",
+    "fetched_at": "2026-12-20",
+    "reverified_at": "2026-12-20"
+  },
+  {
+    "slug": "heinrich-boll",
+    "source_url": "https://www.boell.de/en/foundation/scholarships",
+    "title": "Heinrich Boll Foundation Scholarships (Germany)",
+    "fetched_at": "2026-12-20",
+    "reverified_at": "2026-12-20"
+  },
+  {
+    "slug": "finland-funding",
+    "source_url": "https://www.studyinfinland.fi/scholarships",
+    "title": "Funding Your Studies in Finland (Study in Finland)",
+    "fetched_at": "2026-12-20",
+    "reverified_at": "2026-12-20"
+  },
+  {
+    "slug": "beit-trust",
+    "source_url": "https://beittrust.org.uk/scholarships/",
+    "title": "Beit Trust Postgraduate Scholarships",
+    "fetched_at": "2026-12-20",
+    "reverified_at": "2026-12-20"
+  },
+  {
+    "slug": "mo-ibrahim",
+    "source_url": "https://mo.ibrahim.foundation/fellowships",
+    "title": "Ibrahim Leadership Fellowships (Mo Ibrahim Foundation)",
+    "fetched_at": "2026-12-20",
+    "reverified_at": "2026-12-20"
+  },
+  {
+    "slug": "goldwater",
+    "source_url": "https://goldwaterscholarship.gov/",
+    "title": "Barry Goldwater Scholarship (USA)",
+    "fetched_at": "2026-12-20",
+    "reverified_at": "2026-12-20"
+  },
+  {
+    "slug": "truman",
+    "source_url": "https://www.truman.gov/",
+    "title": "Harry S. Truman Scholarship (USA)",
+    "fetched_at": "2026-12-20",
+    "reverified_at": "2026-12-20"
+  },
+  {
+    "slug": "critical-language",
+    "source_url": "https://clscholarship.org/",
+    "title": "Critical Language Scholarship Program (USA)",
+    "fetched_at": "2026-12-20",
+    "reverified_at": "2026-12-20"
   }
 ]

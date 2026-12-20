@@ -1,0 +1,10 @@
+{
+  "slug": "goldwater",
+  "source_url": "https://goldwaterscholarship.gov/",
+  "title": "Barry Goldwater Scholarship (USA)",
+  "fetched_at": "2026-12-20T14:24:46.945440+00:00",
+  "reverified_at": "2026-12-20",
+  "http_status": 200,
+  "fetch_method": "http",
+  "chars": 2303
+}

@@ -69,15 +69,15 @@ def test_build_index_accepts_chunk_size_parameter(tmp_path):
     assert stats["chunk_tokens"] == 256
     assert stats["chunk_chars"] == 1024
     assert stats["overlap_chars"] == 200
-    # Batch 2 (19 Dec 2026): 321 chunks at 256 tokens on the
-    # 39-document corpus (was 268 on 29 documents, 212 on 19).
-    assert stats["n_chunks"] == 321
-    assert stats["n_vectors"] == 321
+    # Batch 3 (20 Dec 2026): 384 chunks at 256 tokens on the
+    # 49-document corpus (was 321 on 39 documents, 268 on 29).
+    assert stats["n_chunks"] == 384
+    assert stats["n_vectors"] == 384
     chunks_file = tmp_path / "chunks.jsonl"
     assert chunks_file.exists()
     assert (tmp_path / "faiss.index").exists()
     chunks = [json.loads(line) for line in chunks_file.read_text().splitlines() if line.strip()]
-    assert len(chunks) == 321
+    assert len(chunks) == 384
     assert max(len(c["text"]) for c in chunks) <= 1024 + CHUNK_OVERLAP_CHARS
 
 
@@ -90,9 +90,9 @@ def test_eval_runs_against_non_default_chunk_size():
     chunks = []
     for doc in docs:
         chunks.extend(chunk_document(doc["doc"], doc["text"], chunk_chars=1024))
-    # Batch 2 (19 Dec 2026): 321 chunks at 256 tokens on the
-    # 39-document corpus (was 268 on 29 documents, 212 on 19).
-    assert len(chunks) == 321
+    # Batch 3 (20 Dec 2026): 384 chunks at 256 tokens on the
+    # 49-document corpus (was 321 on 39 documents, 268 on 29).
+    assert len(chunks) == 384
     retriever = Retriever(chunks)
     golden = [q for q in load_golden() if q["id"] in ("q01", "q02", "e01", "o01")]
     result = run_eval(retriever, golden)
