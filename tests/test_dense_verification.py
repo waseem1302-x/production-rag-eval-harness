@@ -333,8 +333,11 @@ def test_verification_abstains_on_o06_and_o07(retriever):
 
 def test_other_out_of_corpus_reasons_unchanged(retriever):
     cases = [
+        # Batch 4 (21 Dec 2026): "2027" entered the corpus via the
+        # Zonta page, so the reason is doc_name_mismatch now; the
+        # system still abstains.
         ("What is the deadline for the Chevening Scholarship 2027?",
-         "missing_specific_term"),
+         "doc_name_mismatch"),
         ("What is the monthly stipend for the MEXT scholarship in yen?",
          "missing_specific_term"),
         ("What is the acceptance rate for the Erasmus Mundus programme?",

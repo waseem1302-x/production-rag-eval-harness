@@ -81,5 +81,5 @@ def test_api_abstention_response_contains_reason():
     resp = client.post("/ask", json={"question": "What is the deadline for the Chevening Scholarship 2027?"})
     body = resp.json()
     assert body["found"] is False
-    assert body["abstention_reason"] == "missing_specific_term"
+    assert body["abstention_reason"] == "doc_name_mismatch"  # batch 4: "2027" now in corpus via Zonta page
     assert body["retrieval_trace"] is not None
