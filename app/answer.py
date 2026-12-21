@@ -148,6 +148,22 @@ DOC_ALIASES = {
     "goldwater": "goldwater",
     "truman": "truman",
     "cls": "critical-language",
+    # Corpus growth batch 4 (21 Dec 2026): aliases for the 10 new
+    # documents. "finland" still names the Study in Finland funding
+    # overview; "helsinki" names the University of Helsinki page.
+    # "doctoral" and "nsp" are left unmapped as generic.
+    "soros": "soros",
+    "pearson": "pearson-utoronto", "toronto": "pearson-utoronto",
+    "msca": "msca-doctoral", "curie": "msca-doctoral",
+    "zonta": "zonta-earhart", "earhart": "zonta-earhart",
+    "amelia": "zonta-earhart",
+    "slovak": "slovak-nsp", "slovakia": "slovak-nsp",
+    "nawa": "nawa-banach", "banach": "nawa-banach",
+    "poland": "nawa-banach",
+    "melbourne": "melbourne-research",
+    "hfsp": "hfsp-postdoc",
+    "helsinki": "helsinki-scholarship",
+    "owsd": "owsd-phd",
 }
 
 

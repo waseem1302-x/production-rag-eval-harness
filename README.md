@@ -8,7 +8,7 @@
 [![FAISS](https://img.shields.io/badge/FAISS-1.16.0-orange.svg)](https://github.com/facebookresearch/faiss)
 [![pytest](https://img.shields.io/badge/pytest-9.2.0-brightgreen.svg)](https://docs.pytest.org/)
 
-A RAG system over 49 official scholarship pages. It answers only from the fetched corpus, cites the exact chunks it used, checks eligibility before answering when a profile is given, and says "Not found in the corpus" when the evidence is weak.
+A RAG system over 59 official scholarship pages. It answers only from the fetched corpus, cites the exact chunks it used, checks eligibility before answering when a profile is given, and says "Not found in the corpus" when the evidence is weak.
 
 ## At a glance
 
@@ -79,7 +79,7 @@ What was not used, and why:
 
 ## Corpus
 
-49 public official scholarship pages, one page per scholarship. The first 19 were fetched 18 Nov 2026; batch 1 added 10 more on 18 Dec 2026 (rows 20 to 29 below), batch 2 added 10 more on 19 Dec 2026 (rows 30 to 39) and batch 3 added 10 more on 20 Dec 2026 (rows 40 to 49). See `data/sources.json` and `data/raw/*.json` for the exact URL, fetch method, HTTP status, and fetch date of every document. Raw text is saved verbatim and never edited after fetching. No raw HTML is stored (`data/raw/*.html` is gitignored and was removed from history); only extracted `.txt` and metadata `.json`.
+59 public official scholarship pages, one page per scholarship. The first 19 were fetched 18 Nov 2026; batch 1 added 10 more on 18 Dec 2026 (rows 20 to 29 below), batch 2 added 10 more on 19 Dec 2026 (rows 30 to 39), batch 3 added 10 more on 20 Dec 2026 (rows 40 to 49) and batch 4 added 10 more on 21 Dec 2026 (rows 50 to 59). See `data/sources.json` and `data/raw/*.json` for the exact URL, fetch method, HTTP status, and fetch date of every document. Raw text is saved verbatim and never edited after fetching. No raw HTML is stored (`data/raw/*.html` is gitignored and was removed from history); only extracted `.txt` and metadata `.json`.
 
 | # | Scholarship | Source |
 |---|---|---|
@@ -132,8 +132,18 @@ What was not used, and why:
 | 47 | Barry Goldwater Scholarship (USA) | https://goldwaterscholarship.gov/ |
 | 48 | Harry S. Truman Scholarship (USA) | https://www.truman.gov/ |
 | 49 | Critical Language Scholarship Program (USA) | https://clscholarship.org/ |
+| 50 | Paul & Daisy Soros Fellowships for New Americans (USA) | https://www.pdsoros.org/apply |
+| 51 | Lester B. Pearson International Scholarship, University of Toronto (Canada) | https://future.utoronto.ca/pearson-scholarship/ |
+| 52 | Marie Sklodowska-Curie Actions Doctoral Networks (European Union) | https://marie-sklodowska-curie-actions.ec.europa.eu/actions/doctoral-networks |
+| 53 | Zonta Amelia Earhart Fellowship | https://www.zonta.org/Web/Web/Programs/Education/Amelia_Earhart_Fellowship.aspx |
+| 54 | National Scholarship Programme of the Slovak Republic | https://www.stipendia.sk/en/ |
+| 55 | Banach NAWA Scholarship Programme (Poland) | https://nawa.gov.pl/en/students/foreign-students/the-banach-scholarship-programme |
+| 56 | Melbourne Research Scholarship, University of Melbourne (Australia) | https://scholarships.unimelb.edu.au/awards/melbourne-research-scholarship |
+| 57 | HFSP Postdoctoral Fellowships | https://www.hfsp.org/funding/hfsp-funding/postdoctoral-fellowships |
+| 58 | University of Helsinki Tuition Fees and Scholarship Programme (Finland) | https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme |
+| 59 | OWSD PhD Fellowships for Women Scientists | https://owsd.net/career-development/phd-fellowship |
 
-Chunk counts at 512 tokens, measured by `scripts.build_index`: chevening 1, sweden-si 12, fulbright 3, daad 1, erasmus-mundus 2, eiffel 3, vanier 1, manaaki 1, hkpfs 2, mext 5, gates-cambridge 2, rhodes 29, knight-hennessy 2, schwarzman 12, commonwealth-shared 12, rtp 4, marshall 2, erasmus-mundus-org 1, si-pioneering-women 6, stipendium-hungaricum 2, swiss-excellence 3, nl-scholarship 3, humphrey 3, adb-japan 4, world-bank-scholarships 2, malaysia-mis 1, jasso 5, deutschlandstipendium 5, amgen-scholars 2, taiwan-scholarship 2, mandela-rhodes 1, inlaks 4, greece-iky 2, latvia-state 1, mccall-macbain 2, mastercard-foundation 8, gilman 2, schulich-leader 4, portugal-fct 2, canada-cgrs-masters 12, pickering 3, isdb-scholarships 1, heinrich-boll 2, finland-funding 1, beit-trust 8, mo-ibrahim 2, goldwater 2, truman 1, critical-language 1. Total: 192 chunks. Rhodes is 29 chunks because its FAQ page is long (50,171 chars of extracted text).
+Chunk counts at 512 tokens, measured by `scripts.build_index`: chevening 1, sweden-si 12, fulbright 3, daad 1, erasmus-mundus 2, eiffel 3, vanier 1, manaaki 1, hkpfs 2, mext 5, gates-cambridge 2, rhodes 29, knight-hennessy 2, schwarzman 12, commonwealth-shared 12, rtp 4, marshall 2, erasmus-mundus-org 1, si-pioneering-women 6, stipendium-hungaricum 2, swiss-excellence 3, nl-scholarship 3, humphrey 3, adb-japan 4, world-bank-scholarships 2, malaysia-mis 1, jasso 5, deutschlandstipendium 5, amgen-scholars 2, taiwan-scholarship 2, mandela-rhodes 1, inlaks 4, greece-iky 2, latvia-state 1, mccall-macbain 2, mastercard-foundation 8, gilman 2, schulich-leader 4, portugal-fct 2, canada-cgrs-masters 12, pickering 3, isdb-scholarships 1, heinrich-boll 2, finland-funding 1, beit-trust 8, mo-ibrahim 2, goldwater 2, truman 1, critical-language 1, soros 9, pearson-utoronto 4, msca-doctoral 3, zonta-earhart 4, slovak-nsp 2, nawa-banach 1, melbourne-research 3, hfsp-postdoc 19, helsinki-scholarship 16, owsd-phd 3. Total: 256 chunks. Rhodes is 29 chunks because its FAQ page is long (50,171 chars of extracted text).
 
 Fetch notes:
 

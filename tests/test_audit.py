@@ -41,8 +41,12 @@ def test_abstention_reason_is_recorded():
     chunks = [json.loads(line) for line in CHUNKS_FILE.read_text().splitlines() if line.strip()]
     retriever = Retriever(chunks)
     cases = [
+        # Batch 4 (21 Dec 2026): the Zonta page carries "2027", so
+        # the year is no longer missing from the corpus and the
+        # abstention reason moves to doc_name_mismatch. The system
+        # still abstains; only the recorded reason changed.
         ("What is the deadline for the Chevening Scholarship 2027?",
-         "missing_specific_term"),
+         "doc_name_mismatch"),
         ("What is the GPA requirement for the DAAD scholarship?",
          "missing_specific_term"),
         ("How do I bake sourdough bread at home?", "weak_overlap"),
@@ -77,5 +81,5 @@ def test_api_abstention_response_contains_reason():
     resp = client.post("/ask", json={"question": "What is the deadline for the Chevening Scholarship 2027?"})
     body = resp.json()
     assert body["found"] is False
-    assert body["abstention_reason"] == "missing_specific_term"
+    assert body["abstention_reason"] == "doc_name_mismatch"  # batch 4: "2027" now in corpus via Zonta page
     assert body["retrieval_trace"] is not None

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "corpus_version": "8a0e26369aef1d5b",
-  "document_count": 49,
-  "total_chars": 318892,
+  "corpus_version": "d075a236a6d179e6",
+  "document_count": 59,
+  "total_chars": 432010,
   "documents": [
     {
       "slug": "adb-japan",
@@ -233,6 +233,30 @@
       "http_status": 200
     },
     {
+      "slug": "helsinki-scholarship",
+      "title": "University of Helsinki Tuition Fees and Scholarship Programme (Finland)",
+      "source_url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme",
+      "document_type": "web_page",
+      "text_path": "data/raw/helsinki-scholarship.txt",
+      "chars": 29066,
+      "sha256": "d48c232cb4df9d1c71e6b9bd3d290c7594240acc2d6b62bdd34a20aa4d248820",
+      "fetched_at": "2026-12-21T14:24:33.485868+00:00",
+      "fetch_method": "http",
+      "http_status": 200
+    },
+    {
+      "slug": "hfsp-postdoc",
+      "title": "HFSP Postdoctoral Fellowships",
+      "source_url": "https://www.hfsp.org/funding/hfsp-funding/postdoctoral-fellowships",
+      "document_type": "web_page",
+      "text_path": "data/raw/hfsp-postdoc.txt",
+      "chars": 35882,
+      "sha256": "f9f9d831c73d2033c20447aa44c7eef9f8e9ceb1c345f1416a7275f191f75583",
+      "fetched_at": "2026-12-21T14:24:32.223644+00:00",
+      "fetch_method": "http",
+      "http_status": 200
+    },
+    {
       "slug": "hkpfs",
       "title": "Hong Kong PhD Fellowship Scheme",
       "source_url": "https://cerg1.ugc.edu.hk/hkpfs/index.html",
@@ -389,6 +413,18 @@
       "http_status": 200
     },
     {
+      "slug": "melbourne-research",
+      "title": "Melbourne Research Scholarship, University of Melbourne (Australia)",
+      "source_url": "https://scholarships.unimelb.edu.au/awards/melbourne-research-scholarship",
+      "document_type": "web_page",
+      "text_path": "data/raw/melbourne-research.txt",
+      "chars": 4917,
+      "sha256": "a237dc4f43a6648d21c84d61c41ddccaff8835419695a9e78bcb83ce5a6ab66b",
+      "fetched_at": "2026-12-21T14:24:29.436109+00:00",
+      "fetch_method": "http",
+      "http_status": 200
+    },
+    {
       "slug": "mext",
       "title": "MEXT Scholarship (Japan)",
       "source_url": "https://www.studyinjapan.go.jp/en/planning/scholarships/mext-scholarships/",
@@ -413,6 +449,30 @@
       "http_status": 200
     },
     {
+      "slug": "msca-doctoral",
+      "title": "Marie Sklodowska-Curie Actions Doctoral Networks (European Union)",
+      "source_url": "https://marie-sklodowska-curie-actions.ec.europa.eu/actions/doctoral-networks",
+      "document_type": "web_page",
+      "text_path": "data/raw/msca-doctoral.txt",
+      "chars": 5485,
+      "sha256": "e8e42e0c2992b9be420b6ef2291282d1a5cac4bd4dd27e99599c69c40b2bcf83",
+      "fetched_at": "2026-12-21T14:24:23.617606+00:00",
+      "fetch_method": "http",
+      "http_status": 200
+    },
+    {
+      "slug": "nawa-banach",
+      "title": "Banach NAWA Scholarship Programme (Poland)",
+      "source_url": "https://nawa.gov.pl/en/students/foreign-students/the-banach-scholarship-programme",
+      "document_type": "web_page",
+      "text_path": "data/raw/nawa-banach.txt",
+      "chars": 1045,
+      "sha256": "5afb4789a33f87d43824b3b05feeb504333a7b3e7ef668ebaa5179c8e0e32d6e",
+      "fetched_at": "2026-12-21T14:24:26.797625+00:00",
+      "fetch_method": "http",
+      "http_status": 200
+    },
+    {
       "slug": "nl-scholarship",
       "title": "NL Scholarship (Netherlands)",
       "source_url": "https://www.studyinnl.org/finances/holland-scholarship",
@@ -421,6 +481,30 @@
       "chars": 4316,
       "sha256": "b47529ceaa6cdf4ab318617394b5b90910cf6e2ca055d5fe7cf4d577532117e8",
       "fetched_at": "2026-12-18T14:21:48.088423+00:00",
+      "fetch_method": "http",
+      "http_status": 200
+    },
+    {
+      "slug": "owsd-phd",
+      "title": "OWSD PhD Fellowships for Women Scientists",
+      "source_url": "https://owsd.net/career-development/phd-fellowship",
+      "document_type": "web_page",
+      "text_path": "data/raw/owsd-phd.txt",
+      "chars": 3972,
+      "sha256": "195959298ff90f890e5d6097902d2e3640f6d673b2737b84c3829c38e1259bd1",
+      "fetched_at": "2026-12-21T14:24:34.739233+00:00",
+      "fetch_method": "http",
+      "http_status": 200
+    },
+    {
+      "slug": "pearson-utoronto",
+      "title": "Lester B. Pearson International Scholarship, University of Toronto (Canada)",
+      "source_url": "https://future.utoronto.ca/pearson-scholarship/",
+      "document_type": "web_page",
+      "text_path": "data/raw/pearson-utoronto.txt",
+      "chars": 7616,
+      "sha256": "5103b9134e35adbef126f5f94480e6e2228aaf9236db2dcdb93e6a227ff4575b",
+      "fetched_at": "2026-12-21T14:24:22.544934+00:00",
       "fetch_method": "http",
       "http_status": 200
     },
@@ -509,6 +593,30 @@
       "http_status": null
     },
     {
+      "slug": "slovak-nsp",
+      "title": "National Scholarship Programme of the Slovak Republic",
+      "source_url": "https://www.stipendia.sk/en/",
+      "document_type": "web_page",
+      "text_path": "data/raw/slovak-nsp.txt",
+      "chars": 2498,
+      "sha256": "b4b722ffca9f6d46a4756a73f8ca64432fe28b73b18526db30bda73e1bc25b68",
+      "fetched_at": "2026-12-21T14:24:25.766859+00:00",
+      "fetch_method": "http",
+      "http_status": 200
+    },
+    {
+      "slug": "soros",
+      "title": "Paul & Daisy Soros Fellowships for New Americans (USA)",
+      "source_url": "https://www.pdsoros.org/apply",
+      "document_type": "web_page",
+      "text_path": "data/raw/soros.txt",
+      "chars": 16397,
+      "sha256": "0f4f80f120ce56036fb3177b7d021a9ad230b700c4bfc72b324c785039c3fd39",
+      "fetched_at": "2026-12-21T14:24:20.488995+00:00",
+      "fetch_method": "http",
+      "http_status": 200
+    },
+    {
       "slug": "stipendium-hungaricum",
       "title": "Stipendium Hungaricum Scholarship Programme (Hungary)",
       "source_url": "https://stipendiumhungaricum.hu/",
@@ -589,6 +697,18 @@
       "chars": 3231,
       "sha256": "6b260de489de614114184eb8fac4461cb5639424c6f0782577fbf4abec657720",
       "fetched_at": "2026-12-18T14:21:51.167054+00:00",
+      "fetch_method": "http",
+      "http_status": 200
+    },
+    {
+      "slug": "zonta-earhart",
+      "title": "Zonta Amelia Earhart Fellowship",
+      "source_url": "https://www.zonta.org/Web/Web/Programs/Education/Amelia_Earhart_Fellowship.aspx",
+      "document_type": "web_page",
+      "text_path": "data/raw/zonta-earhart.txt",
+      "chars": 6240,
+      "sha256": "591e6e039d8c72543f4cd0ec2ae81c7b6220b10633301f8d851a9022f4205e0f",
+      "fetched_at": "2026-12-21T14:24:24.828718+00:00",
       "fetch_method": "http",
       "http_status": 200
     }

@@ -110,6 +110,26 @@ BATCH3_DOCS = {
     "critical-language": ("https://clscholarship.org/", 1),
 }
 
+# Scale-up corpus growth batch 4 (21 Dec 2026): 49 -> 59 documents,
+# 192 -> 256 chunks. Ten new official programme pages, each fetched
+# live over HTTP 200 from the programme's own or government site.
+# Candidates that returned 401/403/404/429/503, timed out, hit proxy
+# errors, or extracted too thin, generic, or as a listing were left
+# out; see benchmarks/results/corpus_growth_batch4.md.
+BATCH4_DOCS = {
+    # slug: (source_url, expected chunks at 512 tokens)
+    "soros": ("https://www.pdsoros.org/apply", 9),
+    "pearson-utoronto": ("https://future.utoronto.ca/pearson-scholarship/", 4),
+    "msca-doctoral": ("https://marie-sklodowska-curie-actions.ec.europa.eu/actions/doctoral-networks", 3),
+    "zonta-earhart": ("https://www.zonta.org/Web/Web/Programs/Education/Amelia_Earhart_Fellowship.aspx", 4),
+    "slovak-nsp": ("https://www.stipendia.sk/en/", 2),
+    "nawa-banach": ("https://nawa.gov.pl/en/students/foreign-students/the-banach-scholarship-programme", 1),
+    "melbourne-research": ("https://scholarships.unimelb.edu.au/awards/melbourne-research-scholarship", 3),
+    "hfsp-postdoc": ("https://www.hfsp.org/funding/hfsp-funding/postdoctoral-fellowships", 19),
+    "helsinki-scholarship": ("https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme", 16),
+    "owsd-phd": ("https://owsd.net/career-development/phd-fellowship", 3),
+}
+
 # Same patterns as the pre-commit secret scan. Only counts are ever
 # reported — a match must never be printed or stored.
 SECRET_PATTERNS = [
@@ -144,15 +164,15 @@ def test_corpus_size_as_claimed():
     by_doc: dict[str, int] = {}
     for c in chunks:
         by_doc[c["doc"]] = by_doc.get(c["doc"], 0) + 1
-    assert len(by_doc) == 49
-    assert len(chunks) == 192
-    for slug, expected in {**OLD_DOC_CHUNKS, **{s: n for s, (_, n) in NEW_DOCS.items()}, **{s: n for s, (_, n) in BATCH1_DOCS.items()}, **{s: n for s, (_, n) in BATCH2_DOCS.items()}, **{s: n for s, (_, n) in BATCH3_DOCS.items()}}.items():
+    assert len(by_doc) == 59
+    assert len(chunks) == 256
+    for slug, expected in {**OLD_DOC_CHUNKS, **{s: n for s, (_, n) in NEW_DOCS.items()}, **{s: n for s, (_, n) in BATCH1_DOCS.items()}, **{s: n for s, (_, n) in BATCH2_DOCS.items()}, **{s: n for s, (_, n) in BATCH3_DOCS.items()}, **{s: n for s, (_, n) in BATCH4_DOCS.items()}}.items():
         assert by_doc[slug] == expected, (slug, by_doc.get(slug))
 
 
 def test_new_sources_recorded_with_url_and_fetch_date():
     sources = {s["slug"]: s for s in load_sources()}
-    assert len(sources) == 49
+    assert len(sources) == 59
     for slug, (url, _n) in NEW_DOCS.items():
         assert sources[slug]["source_url"] == url, slug
         assert sources[slug]["fetched_at"] == "2026-11-18", slug
@@ -168,11 +188,15 @@ def test_new_sources_recorded_with_url_and_fetch_date():
         assert sources[slug]["source_url"] == url, slug
         assert sources[slug]["fetched_at"] == "2026-12-20", slug
         assert sources[slug]["reverified_at"] == "2026-12-20", slug
+    for slug, (url, _n) in BATCH4_DOCS.items():
+        assert sources[slug]["source_url"] == url, slug
+        assert sources[slug]["fetched_at"] == "2026-12-21", slug
+        assert sources[slug]["reverified_at"] == "2026-12-21", slug
 
 
 def test_no_raw_html_in_corpus():
     assert list(RAW_DIR.glob("*.html")) == []
-    for slug in {**NEW_DOCS, **BATCH1_DOCS, **BATCH2_DOCS, **BATCH3_DOCS}:
+    for slug in {**NEW_DOCS, **BATCH1_DOCS, **BATCH2_DOCS, **BATCH3_DOCS, **BATCH4_DOCS}:
         assert (RAW_DIR / f"{slug}.txt").is_file()
         assert (RAW_DIR / f"{slug}.json").is_file()
 
@@ -180,10 +204,10 @@ def test_no_raw_html_in_corpus():
 def test_no_secret_pattern_in_new_text_files():
     """Grep-count scan only: 0 matches required, values never printed."""
     counts = {}
-    for slug in {**NEW_DOCS, **BATCH1_DOCS, **BATCH2_DOCS, **BATCH3_DOCS}:
+    for slug in {**NEW_DOCS, **BATCH1_DOCS, **BATCH2_DOCS, **BATCH3_DOCS, **BATCH4_DOCS}:
         text = (RAW_DIR / f"{slug}.txt").read_text()
         counts[slug] = sum(len(p.findall(text)) for p in SECRET_PATTERNS)
-    assert counts == {slug: 0 for slug in {**NEW_DOCS, **BATCH1_DOCS, **BATCH2_DOCS, **BATCH3_DOCS}}, counts
+    assert counts == {slug: 0 for slug in {**NEW_DOCS, **BATCH1_DOCS, **BATCH2_DOCS, **BATCH3_DOCS, **BATCH4_DOCS}}, counts
 
 
 # --- new documents are retrievable ----------------------------------------
