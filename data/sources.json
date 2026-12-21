@@ -76,7 +76,7 @@
   {
     "slug": "knight-hennessy",
     "source_url": "https://knight-hennessy.stanford.edu/program-overview/funding",
-    "title": "Knight-Hennessy Scholars — Funding (Stanford)",
+    "title": "Knight-Hennessy Scholars \u2014 Funding (Stanford)",
     "fetched_at": "2026-11-18",
     "reverified_at": "2026-11-18"
   },
@@ -331,5 +331,75 @@
     "title": "Critical Language Scholarship Program (USA)",
     "fetched_at": "2026-12-20",
     "reverified_at": "2026-12-20"
+  },
+  {
+    "slug": "soros",
+    "source_url": "https://www.pdsoros.org/apply",
+    "title": "Paul & Daisy Soros Fellowships for New Americans (USA)",
+    "fetched_at": "2026-12-21",
+    "reverified_at": "2026-12-21"
+  },
+  {
+    "slug": "pearson-utoronto",
+    "source_url": "https://future.utoronto.ca/pearson-scholarship/",
+    "title": "Lester B. Pearson International Scholarship, University of Toronto (Canada)",
+    "fetched_at": "2026-12-21",
+    "reverified_at": "2026-12-21"
+  },
+  {
+    "slug": "msca-doctoral",
+    "source_url": "https://marie-sklodowska-curie-actions.ec.europa.eu/actions/doctoral-networks",
+    "title": "Marie Sklodowska-Curie Actions Doctoral Networks (European Union)",
+    "fetched_at": "2026-12-21",
+    "reverified_at": "2026-12-21"
+  },
+  {
+    "slug": "zonta-earhart",
+    "source_url": "https://www.zonta.org/Web/Web/Programs/Education/Amelia_Earhart_Fellowship.aspx",
+    "title": "Zonta Amelia Earhart Fellowship",
+    "fetched_at": "2026-12-21",
+    "reverified_at": "2026-12-21"
+  },
+  {
+    "slug": "slovak-nsp",
+    "source_url": "https://www.stipendia.sk/en/",
+    "title": "National Scholarship Programme of the Slovak Republic",
+    "fetched_at": "2026-12-21",
+    "reverified_at": "2026-12-21"
+  },
+  {
+    "slug": "nawa-banach",
+    "source_url": "https://nawa.gov.pl/en/students/foreign-students/the-banach-scholarship-programme",
+    "title": "Banach NAWA Scholarship Programme (Poland)",
+    "fetched_at": "2026-12-21",
+    "reverified_at": "2026-12-21"
+  },
+  {
+    "slug": "melbourne-research",
+    "source_url": "https://scholarships.unimelb.edu.au/awards/melbourne-research-scholarship",
+    "title": "Melbourne Research Scholarship, University of Melbourne (Australia)",
+    "fetched_at": "2026-12-21",
+    "reverified_at": "2026-12-21"
+  },
+  {
+    "slug": "hfsp-postdoc",
+    "source_url": "https://www.hfsp.org/funding/hfsp-funding/postdoctoral-fellowships",
+    "title": "HFSP Postdoctoral Fellowships",
+    "fetched_at": "2026-12-21",
+    "reverified_at": "2026-12-21"
+  },
+  {
+    "slug": "helsinki-scholarship",
+    "source_url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme",
+    "title": "University of Helsinki Tuition Fees and Scholarship Programme (Finland)",
+    "fetched_at": "2026-12-21",
+    "reverified_at": "2026-12-21"
+  },
+  {
+    "slug": "owsd-phd",
+    "source_url": "https://owsd.net/career-development/phd-fellowship",
+    "title": "OWSD PhD Fellowships for Women Scientists",
+    "fetched_at": "2026-12-21",
+    "reverified_at": "2026-12-21"
   }
 ]

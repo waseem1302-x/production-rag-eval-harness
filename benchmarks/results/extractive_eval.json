@@ -16,10 +16,10 @@
       "expected_doc": "chevening",
       "found_doc_top5": [
         "chevening",
+        "helsinki-scholarship",
         "deutschlandstipendium",
         "swiss-excellence",
-        "deutschlandstipendium",
-        "swiss-excellence"
+        "deutschlandstipendium"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -95,7 +95,7 @@
         "humphrey",
         "greece-iky",
         "latvia-state",
-        "erasmus-mundus-org"
+        "hfsp-postdoc"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -113,7 +113,7 @@
         "fulbright",
         "greece-iky",
         "swiss-excellence",
-        "greece-iky",
+        "helsinki-scholarship",
         "latvia-state"
       ],
       "recall@3": true,
@@ -150,9 +150,9 @@
       "found_doc_top5": [
         "daad",
         "deutschlandstipendium",
-        "inlaks",
-        "greece-iky",
-        "portugal-fct"
+        "owsd-phd",
+        "msca-doctoral",
+        "greece-iky"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -170,8 +170,8 @@
         "erasmus-mundus",
         "erasmus-mundus-org",
         "erasmus-mundus",
-        "nl-scholarship",
-        "mo-ibrahim"
+        "msca-doctoral",
+        "hfsp-postdoc"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -189,8 +189,8 @@
         "erasmus-mundus-org",
         "erasmus-mundus",
         "erasmus-mundus",
-        "beit-trust",
-        "rhodes"
+        "helsinki-scholarship",
+        "helsinki-scholarship"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -247,12 +247,12 @@
         "schulich-leader",
         "canada-cgrs-masters",
         "canada-cgrs-masters",
-        "deutschlandstipendium"
+        "pearson-utoronto"
       ],
       "recall@3": true,
       "recall@5": true,
       "found": true,
-      "answer": "Valued at $50,000 per year for three years during doctoral studies. Vanier, the first francophone Governor General of Canada, the Vanier Canada Graduate Scholarships (Vanier CGS) program helps. We are no longer accepting applications for the Vanier Canada Graduate Scholarships. Home Page - Vanier Canada Graduate Scholarships. Please refer to the Canada Graduate Research Scholarship - Doctoral program web page for information regarding the new harmonized program.",
+      "answer": "Valued at $50,000 per year for three years during doctoral studies. Value and duration. $27,000 for 12 months. Vanier, the first francophone Governor General of Canada, the Vanier Canada Graduate Scholarships (Vanier CGS) program helps. We are no longer accepting applications for the Vanier Canada Graduate Scholarships. Home Page - Vanier Canada Graduate Scholarships.",
       "answer_relevant": true,
       "answer_only_relevant": true,
       "eligibility_verdict": null
@@ -263,9 +263,9 @@
       "expected_doc": "vanier",
       "found_doc_top5": [
         "vanier",
+        "pearson-utoronto",
         "rhodes",
         "schwarzman",
-        "deutschlandstipendium",
         "deutschlandstipendium"
       ],
       "recall@3": true,
@@ -283,9 +283,9 @@
       "found_doc_top5": [
         "hkpfs",
         "hkpfs",
-        "knight-hennessy",
         "rhodes",
-        "schwarzman"
+        "knight-hennessy",
+        "owsd-phd"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -303,8 +303,8 @@
         "hkpfs",
         "hkpfs",
         "schwarzman",
-        "commonwealth-shared",
-        "knight-hennessy"
+        "owsd-phd",
+        "msca-doctoral"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -323,7 +323,7 @@
         "sweden-si",
         "si-pioneering-women",
         "sweden-si",
-        "sweden-si"
+        "nawa-banach"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -340,9 +340,9 @@
       "found_doc_top5": [
         "manaaki",
         "sweden-si",
+        "nawa-banach",
         "commonwealth-shared",
-        "sweden-si",
-        "si-pioneering-women"
+        "sweden-si"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -359,9 +359,9 @@
       "found_doc_top5": [
         "mext",
         "mext",
+        "helsinki-scholarship",
         "daad",
-        "schulich-leader",
-        "sweden-si"
+        "schulich-leader"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -378,7 +378,7 @@
       "found_doc_top5": [
         "mext",
         "amgen-scholars",
-        "canada-cgrs-masters",
+        "melbourne-research",
         "canada-cgrs-masters",
         "mext"
       ],
@@ -396,10 +396,10 @@
       "expected_doc": "chevening",
       "found_doc_top5": [
         "chevening",
-        "rhodes",
+        "hfsp-postdoc",
         "rhodes",
         "commonwealth-shared",
-        "commonwealth-shared"
+        "rhodes"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -417,7 +417,7 @@
         "vanier",
         "deutschlandstipendium",
         "nl-scholarship",
-        "sweden-si",
+        "helsinki-scholarship",
         "sweden-si"
       ],
       "recall@3": true,
@@ -456,7 +456,7 @@
         "sweden-si",
         "sweden-si",
         "sweden-si",
-        "si-pioneering-women"
+        "sweden-si"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -472,9 +472,9 @@
       "expected_doc": "vanier",
       "found_doc_top5": [
         "vanier",
+        "pearson-utoronto",
         "canada-cgrs-masters",
         "si-pioneering-women",
-        "mccall-macbain",
         "canada-cgrs-masters"
       ],
       "recall@3": true,
@@ -491,10 +491,10 @@
       "expected_doc": "hkpfs",
       "found_doc_top5": [
         "hkpfs",
+        "hfsp-postdoc",
         "hkpfs",
-        "taiwan-scholarship",
         "schwarzman",
-        "knight-hennessy"
+        "taiwan-scholarship"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -510,7 +510,7 @@
       "expected_doc": "manaaki",
       "found_doc_top5": [
         "manaaki",
-        "taiwan-scholarship",
+        "helsinki-scholarship",
         "inlaks",
         "inlaks",
         "sweden-si"
@@ -531,8 +531,8 @@
         "chevening",
         "commonwealth-shared",
         "beit-trust",
-        "si-pioneering-women",
-        "commonwealth-shared"
+        "hfsp-postdoc",
+        "si-pioneering-women"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -569,8 +569,8 @@
         "fulbright",
         "deutschlandstipendium",
         "erasmus-mundus",
-        "si-pioneering-women",
-        "sweden-si"
+        "sweden-si",
+        "si-pioneering-women"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -588,8 +588,8 @@
         "vanier",
         "deutschlandstipendium",
         "inlaks",
-        "swiss-excellence",
-        "nl-scholarship"
+        "nl-scholarship",
+        "deutschlandstipendium"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -608,7 +608,7 @@
         "rhodes",
         "rhodes",
         "commonwealth-shared",
-        "chevening"
+        "rhodes"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -759,8 +759,8 @@
         "commonwealth-shared",
         "commonwealth-shared",
         "commonwealth-shared",
-        "deutschlandstipendium",
-        "commonwealth-shared"
+        "commonwealth-shared",
+        "helsinki-scholarship"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -797,8 +797,8 @@
         "rtp",
         "rtp",
         "rtp",
-        "rtp",
-        "si-pioneering-women"
+        "melbourne-research",
+        "rtp"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -833,10 +833,10 @@
       "expected_doc": "marshall",
       "found_doc_top5": [
         "marshall",
+        "helsinki-scholarship",
         "deutschlandstipendium",
-        "si-pioneering-women",
         "sweden-si",
-        "sweden-si"
+        "si-pioneering-women"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -852,10 +852,10 @@
       "expected_doc": "marshall",
       "found_doc_top5": [
         "marshall",
+        "helsinki-scholarship",
         "si-pioneering-women",
         "sweden-si",
-        "taiwan-scholarship",
-        "swiss-excellence"
+        "helsinki-scholarship"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -872,9 +872,9 @@
       "found_doc_top5": [
         "erasmus-mundus",
         "erasmus-mundus-org",
-        "inlaks",
-        "si-pioneering-women",
-        "commonwealth-shared"
+        "commonwealth-shared",
+        "commonwealth-shared",
+        "inlaks"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -955,7 +955,7 @@
       "recall@3": true,
       "recall@5": true,
       "found": true,
-      "answer": "We are no longer accepting applications for the Vanier Canada Graduate Scholarships. Vanier, the first francophone Governor General of Canada, the Vanier Canada Graduate Scholarships (Vanier CGS) program helps. Home Page - Vanier Canada Graduate Scholarships. Please refer to the Canada Graduate Research Scholarship - Doctoral program web page for information regarding the new harmonized program. Permanent residents of Canada.",
+      "answer": "We are no longer accepting applications for the Vanier Canada Graduate Scholarships. Vanier, the first francophone Governor General of Canada, the Vanier Canada Graduate Scholarships (Vanier CGS) program helps. Home Page - Vanier Canada Graduate Scholarships. Late applications will not be accepted. Canada Graduate Research Scholarship \u2013 Master\u2019s program.",
       "answer_relevant": true,
       "answer_only_relevant": true,
       "eligibility_verdict": null
@@ -968,8 +968,8 @@
         "eiffel",
         "rhodes",
         "gates-cambridge",
-        "commonwealth-shared",
-        "commonwealth-shared"
+        "helsinki-scholarship",
+        "helsinki-scholarship"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -986,14 +986,14 @@
       "found_doc_top5": [
         "eiffel",
         "rhodes",
-        "eiffel",
         "rtp",
+        "melbourne-research",
         "rhodes"
       ],
       "recall@3": true,
       "recall@5": true,
       "found": true,
-      "answer": "France Excellence Eiffel scholarship holders receive a monthly stipend of \u20ac2,000 (from January 2026) to which is added several services:: international transportation, national transportation, insurance, housing searches, cultural activities, etc. The France Excellence Eiffel scholarship program is a tool developed by the French Ministry of Foreign Affairs to assist French institutions of higher education in attracting the best foreign students to Master's and Doctoral/Phd degree programs. France Excellence Eiffel scholarship holders receive a monthly allowance of \u20ac1,200 (from January 2026), to which is added several services: International transportation, national transportation, insurance, housing searches, cultural activities, etc. Developed by the Ministry of Foreign Affairs, the France Excellence Eiffel Scholarship Program provides annual training for future foreign decision-makers in the public and private sectors in degree programs at the Master's and Doctoral levels. French higher education institutions who submit candidates to the France Excellence Eiffel program agree to enroll them: in courses leading to a master's degree in an engineering program in a joint doctoral program (joint supervision of dissertation and/or dual degree), in partnership with a partner institution abroad.",
+      "answer": "France Excellence Eiffel scholarship holders receive a monthly stipend of \u20ac2,000 (from January 2026) to which is added several services:: international transportation, national transportation, insurance, housing searches, cultural activities, etc. France Excellence Eiffel scholarship holders receive a monthly allowance of \u20ac1,200 (from January 2026), to which is added several services: International transportation, national transportation, insurance, housing searches, cultural activities, etc. The France Excellence Eiffel scholarship is awarded for a period of maximum 12 to 36 months starting on September 1 of the year the scholarship is awarded. How to apply for the France Excellence Eiffel scholarship. The institution accepts and supports your application for the France Excellence Eiffel scholarship.",
       "answer_relevant": true,
       "answer_only_relevant": true,
       "eligibility_verdict": null
@@ -1045,7 +1045,7 @@
         "gates-cambridge",
         "rhodes",
         "gates-cambridge",
-        "deutschlandstipendium"
+        "rhodes"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -1083,7 +1083,7 @@
         "commonwealth-shared",
         "beit-trust",
         "commonwealth-shared",
-        "sweden-si"
+        "pearson-utoronto"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -1102,7 +1102,7 @@
         "rtp",
         "rtp",
         "rtp",
-        "gates-cambridge"
+        "melbourne-research"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -1120,8 +1120,8 @@
         "marshall",
         "marshall",
         "schulich-leader",
-        "inlaks",
-        "rtp"
+        "helsinki-scholarship",
+        "inlaks"
       ],
       "recall@3": true,
       "recall@5": true,
@@ -1137,10 +1137,10 @@
       "expected_doc": "erasmus-mundus-org",
       "found_doc_top5": [
         "erasmus-mundus-org",
-        "erasmus-mundus",
         "jasso",
         "rhodes",
-        "mandela-rhodes"
+        "mandela-rhodes",
+        "sweden-si"
       ],
       "recall@3": true,
       "recall@5": true,
