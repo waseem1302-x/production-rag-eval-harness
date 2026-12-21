@@ -78,6 +78,13 @@ again with them:
 | abstention accuracy | 1.0 | 1.0 | 1.0 |
 | eligibility accuracy | 1.0 | 1.0 | 1.0 |
 
+One recorded reason changed, honestly: CI first failed on
+test_audit.py because the Chevening 2027 deadline question now
+abstains with reason doc_name_mismatch instead of
+missing_specific_term, since the new Zonta page carries "2027" in
+the corpus. The system still abstains correctly; the test pin was
+updated with the reason, not weakened.
+
 No dip this time either: the every-name-stem subject check added in
 batch 1 held at 59 documents. Doc aliases for the 10 new documents
 were added so questions naming them are owned by the doc-name gate.
